@@ -165,7 +165,7 @@ AI 24시 고객응대 솔루션 미가입자는 구글 계정으로 먼저 가�
         id: `ai-${Date.now()}`,
         sender: "ai",
         text: `문의해 주신 내용에 대해 [MIRAGE AI]의 비즈니스 컨설턴트가 최적의 맞춤 솔루션을 설계해 드립니다.
-상세한 견적 및 사내 데이터 연동은 대표자 최호열, 신기욱(010-8267-3733) 또는 mymirage1@naver.com으로 연락 주시면 즉시 안내해 드리겠습니다.`,
+상세한 견적 및 사내 데이터 연동은 지속가능경영연구원 신기욱 대표(직통전화 · 카톡연락: 010-3856-9062) 또는 mymirage1@naver.com으로 연락 주시면 즉시 안내해 드리겠습니다.`,
         timestamp: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }),
       };
       setMessages((prev) => [...prev, fallbackAiMsg]);

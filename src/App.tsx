@@ -191,12 +191,12 @@ export default function App() {
         <a
           href={COMPANY_INFO.telLink}
           className="hidden sm:flex items-center gap-2 py-2 px-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-800 shadow-md border border-slate-200 text-xs font-bold transition-all hover:scale-105 group"
-          title="최호열, 신기욱 대표 직통 전화 연결"
+          title="지속가능경영연구원 신기욱 대표 직통 전화 및 카톡 연결"
         >
           <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
             <Phone className="w-3 h-3" />
           </div>
-          <span>010-8267-3733</span>
+          <span>직통전화 · 카톡: {COMPANY_INFO.phone}</span>
         </a>
 
         {/* Primary AI Consultant Launcher Floating Button -> Direct 24h AI Link */}

@@ -77,66 +77,89 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollToContact }) =
 
             {/* Main Headline */}
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-black tracking-tight leading-[1.18] text-white">
-                고객 문의는 24시간 계속됩니다. <br />
+              <div className="inline-block px-3 py-1 rounded-md bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
+                ⚡ 비싼 홈페이지 리뉴얼 비용 0원 · 무구축 즉시 도입
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black tracking-tight leading-[1.2] text-white">
+                홈페이지 새로 만들 필요 없습니다. <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300">
-                  AI가 밤낮없이 대신 답합니다
+                  코드 한 줄로 24시간 AI 상담원을 즉시 장착하세요
                 </span>
               </h1>
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-2 font-normal">
-                새벽 2시 문의도, 주말 반복 질문도 놓치지 마세요. 
-                <strong className="text-white font-semibold"> MIRAGE AI 24시 고객응대 프로그램</strong>이
-                귀사만의 FAQ와 시나리오를 학습하여 전문 상담원처럼 1초 만에 응답합니다.
+                수백만 원짜리 홈페이지 신규 제작이나 복잡한 개발이 전혀 필요 없습니다. 
+                현재 운영 중인 <strong className="text-white font-semibold">자사 홈페이지, 네이버 블로그, 랜딩페이지에 코드 한 줄(위젯·링크)</strong>만 
+                추가하면 즉시 연동 완료! 새벽 2시 문의도, 주말 반복 질문도 귀사만의 맞춤 FAQ를 학습한 
+                <strong className="text-sky-400 font-semibold"> MIRAGE AI</strong>가 0.8초 만에 완벽히 응답합니다.
               </p>
             </div>
 
             {/* Core Value Checklist Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300 font-medium">
-              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium">
+              <div className="flex items-center gap-2 bg-emerald-950/50 px-3 py-1.5 rounded-lg border border-emerald-500/40 text-emerald-300 shadow-sm">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="font-semibold">홈페이지 재제작 NO · 코드 1줄 즉시 장착</span>
+              </div>
+              <div className="flex items-center gap-2 bg-indigo-950/50 px-3 py-1.5 rounded-lg border border-indigo-500/40 text-indigo-300 shadow-sm">
+                <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
+                <span className="font-semibold">기존 블로그·웹사이트 100% 호환</span>
+              </div>
+              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80 text-slate-300">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>365일 24시간 무중단 응대</span>
               </div>
-              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80">
-                <Zap className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80 text-slate-300">
+                <Zap className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>0.8초 즉각 답변 체계</span>
               </div>
-              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80">
-                <ShieldCheck className="w-4 h-4 text-blue-400" />
-                <span>월 15.9만원 합리적 도입</span>
+              <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700/80 text-slate-300">
+                <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0" />
+                <span>설치비 100만원 · 월 10만원 · 약정 없음</span>
               </div>
             </div>
 
             {/* Primary Action Buttons */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
               {/* Primary Consultation Form CTA */}
               <button
                 id="hero-free-consult-btn"
                 onClick={onScrollToContact}
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-indigo-400 rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all active:scale-95 group"
               >
                 <span>무료 맞춤 컨설팅 신청</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               {/* Service details anchor */}
               <a
                 href="#features"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl transition-all active:scale-95 hover:border-slate-600"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 text-sm sm:text-base font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl transition-all active:scale-95 hover:border-slate-600"
               >
                 <span>서비스 상세 기능 보기</span>
               </a>
+            </div>
+
+            {/* Conversion trust subtext */}
+            <div className="flex items-center justify-center lg:justify-start gap-3 text-xs text-slate-400">
+              <span className="flex items-center gap-1 text-emerald-400 font-medium">
+                ✓ 3분 간편 접수
+              </span>
+              <span>•</span>
+              <span>우리 회사 맞춤형 무료 시연 제공</span>
+              <span>•</span>
+              <span>부담 없는 무약정 도입</span>
             </div>
 
             {/* Representative & Direct Tel Info */}
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
                 <Building className="w-3.5 h-3.5 text-blue-400" />
-                <span>에이아이파트너스 (대표자: <strong className="text-white">{COMPANY_INFO.representative}</strong>)</span>
+                <span>지속가능경영연구원 (대표자: <strong className="text-white">{COMPANY_INFO.representative} 대표</strong>)</span>
               </span>
               <span className="text-slate-600">|</span>
               <a href={COMPANY_INFO.telLink} className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                <span>직통 상담: <strong className="text-white">010-8267-3733</strong></span>
+                <span>직통전화 · 카톡연락: <strong className="text-white">{COMPANY_INFO.phone}</strong></span>
               </a>
             </div>
 
@@ -281,7 +304,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollToContact }) =
                 <div className="pt-1 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
                   <a href={COMPANY_INFO.telLink} className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
                     <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>전화 직통: <strong className="text-slate-200">{COMPANY_INFO.phone}</strong></span>
+                    <span>직통전화 · 카톡: <strong className="text-slate-200">{COMPANY_INFO.phone}</strong></span>
                   </a>
                   <span>{COMPANY_INFO.representative} 대표</span>
                 </div>

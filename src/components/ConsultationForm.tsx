@@ -100,12 +100,12 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-slate-400 font-medium">전화 상담 직통 (최호열, 신기욱 대표)</div>
+                  <div className="text-xs text-slate-400 font-medium">직통전화 · 카톡연락 ({COMPANY_INFO.representative} 대표)</div>
                   <div className="text-lg sm:text-xl font-bold text-white tracking-tight">
                     {COMPANY_INFO.phone}
                   </div>
                   <div className="text-[11px] text-emerald-400 font-medium mt-0.5">
-                    ● 평일 09:00 - 18:00 (실시간 직통)
+                    ● 평일 09:00 - 18:00 (실시간 직통 및 카톡 상담)
                   </div>
                 </div>
               </a>
@@ -296,30 +296,24 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label className="text-xs font-bold text-slate-700 block">
-                      관심 상품 선택
+                      도입 상품 및 비용 구성
                     </label>
-                    <span className="text-[10px] text-amber-600 font-semibold">
-                      ※ 정확한 금액은 상담을 통하여 최종 금액이 결정됩니다.
+                    <span className="text-[11px] text-blue-600 font-bold">
+                      설치비 100만원 · 월 10만원 (약정 없음)
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {PRICING_PLANS.map((plan) => (
-                      <button
-                        type="button"
-                        key={plan.id}
-                        onClick={() => setFormData({ ...formData, plan: plan.name })}
-                        className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all text-center ${
-                          formData.plan === plan.name
-                            ? "bg-blue-600 text-white border-blue-600 shadow-xs"
-                            : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                        }`}
-                      >
-                        <div className="truncate">{plan.name}</div>
-                        <div className={`text-[10px] font-normal mt-0.5 ${formData.plan === plan.name ? "text-blue-100" : "text-slate-500"}`}>
-                          {plan.price}
-                        </div>
-                      </button>
-                    ))}
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                        <span>MIRAGE AI 맞춤 구축 솔루션</span>
+                        <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded-md">약정기간 없음</span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 mt-1 space-y-0.5">
+                        <div>• 설치비: <strong>100만원</strong> (최초 1회 맞춤 구축 및 연동)</div>
+                        <div>• 월 유지관리비: <strong>10만원</strong> (24시 무중단 AI 클라우드 호스팅)</div>
+                        <div className="text-amber-700 font-medium">※ 구체적인 사항은 최종 견적 요청 하세요 / 자세한 사항은 전화 상담 하세요</div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 

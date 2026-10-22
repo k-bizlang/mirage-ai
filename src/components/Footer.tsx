@@ -79,9 +79,9 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToContact, onOpenAdmin }
 
           <div className="space-y-1.5">
             <span className="font-bold text-slate-200 block text-sm">고객 상담 센터</span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <Phone className="w-3.5 h-3.5 text-blue-400" />
-              <span>대표 전화: </span>
+              <span>직통전화 · 카톡연락: </span>
               <a href={COMPANY_INFO.telLink} className="text-slate-200 font-bold hover:text-blue-400">
                 {COMPANY_INFO.phone}
               </a>

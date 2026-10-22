@@ -66,7 +66,7 @@ export const MirageLogo: React.FC<MirageLogoProps> = ({
             </span>
           </span>
           <span className="text-[10px] text-slate-500 font-medium tracking-wide">
-            에이아이파트너스 · 24시 고객응대
+            지속가능경영연구원 · 24시 고객응대
           </span>
         </div>
       )}
