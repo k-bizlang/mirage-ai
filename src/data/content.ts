@@ -24,7 +24,6 @@ export const COMPANY_INFO = {
   demoVideoUrl: "https://youtu.be/pI4yGvPkHns",
   officialWebsiteUrl: "https://mirage-ai-phi.vercel.app/",
   scenarioSiteUrl: "https://sites.google.com/view/ai-smart-agent/home",
-  driveFolderUrl: "https://drive.google.com/drive/folders/1CKY8sFN6pC5P0w0vBsE_Kfycmy8G2m2C?usp=drive_link",
   flyerInteractiveUrl: "https://mirage-ai-widget.pages.dev/flyer_9.html",
   // 미가입자 구글계정 가입/로그인 링크
   googleSignUpUrl: "https://accounts.google.com/AccountChooser?continue=https://gemini.google.com/",
@@ -557,10 +556,5 @@ export const OFFICIAL_RESOURCES = [
     title: "📱 모바일 대화형 전단지 체험 및 다운로드",
     url: "https://mirage-ai-widget.pages.dev/flyer_9.html",
     type: "디지털전단지",
-  },
-  {
-    title: "MIRAGE AI 공식 자료실 & 다운로드",
-    url: "https://drive.google.com/drive/folders/1CKY8sFN6pC5P0w0vBsE_Kfycmy8G2m2C?usp=drive_link",
-    type: "자료실",
   },
 ];

@@ -8,8 +8,6 @@ import {
   Video, 
   CheckCircle2, 
   ArrowRight, 
-  FolderDown, 
-  ExternalLink,
   Sparkles,
   ClipboardCheck,
   Code2,
@@ -17,7 +15,7 @@ import {
   Check,
   AlertCircle
 } from "lucide-react";
-import { ADOPTION_GUIDE_DATA, COMPANY_INFO } from "../data/content";
+import { ADOPTION_GUIDE_DATA } from "../data/content";
 
 interface AdoptionGuideSectionProps {
   onScrollToContact: () => void;
@@ -190,28 +188,14 @@ export const AdoptionGuideSection: React.FC<AdoptionGuideSectionProps> = ({ onSc
           
           {/* Subheader Banner */}
           <div className="p-6 sm:p-8 bg-slate-950/90 border-b border-slate-800 space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
-                  <span className="w-2.5 h-6 bg-amber-400 rounded-full inline-block"></span>
-                  {checklistTitle}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                  {checklistDescription}
-                </p>
-              </div>
-
-              {/* Resource Download link */}
-              <a
-                href={COMPANY_INFO.driveFolderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-sky-300 text-xs font-bold border border-slate-700 transition-all shrink-0 self-start sm:self-auto shadow"
-              >
-                <FolderDown className="w-4 h-4 text-sky-400" />
-                <span>공식 자료실 &amp; 서식 다운로드</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+            <div>
+              <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
+                <span className="w-2.5 h-6 bg-amber-400 rounded-full inline-block"></span>
+                {checklistTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                {checklistDescription}
+              </p>
             </div>
           </div>
 

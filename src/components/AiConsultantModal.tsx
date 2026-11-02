@@ -50,12 +50,12 @@ export const AiConsultantModal: React.FC<AiConsultantModalProps> = ({ isOpen, on
 
   const quickPills = [
     "⚡ 24시간 AI 상담 연결",
+    "📱 모바일 전단지 체험",
     "도입 비용",
     "병원 데모",
     "숙박업 데모",
     "학원 데모",
     "법률 데모",
-    "자료 다운로드",
     "카카오톡 연동",
   ];
 
@@ -123,15 +123,11 @@ AI 24시 고객응대 솔루션 미가입자는 구글 계정으로 먼저 가�
       // Attach relevant official link if matched keywords from PDF
       let matchedLinks: { title: string; url: string }[] | undefined = undefined;
 
-      if (lower.includes("자료") || lower.includes("다운로드") || lower.includes("제안서") || lower.includes("소개서")) {
+      if (lower.includes("전단지") || lower.includes("체험") || lower.includes("모바일")) {
         matchedLinks = [
           {
-            title: "MIRAGE AI 공식 자료실 다운로드",
-            url: "https://docs.google.com/document/d/1aPPDFYSuyKBNEOeG83TZBaRy7xmkwFhp9HUL29GhZeo/edit?usp=sharing",
-          },
-          {
-            title: "24시간 자동 요약 제안서 메일 발송 신청",
-            url: "https://docs.google.com/document/d/1Kj2D6UVTzeGRqrrnwB_YbFZCxGgnoqs-J_ypc0XZ1Sw/edit?usp=sharing",
+            title: "📱 모바일 대화형 전단지 체험",
+            url: "https://mirage-ai-widget.pages.dev/flyer_9.html",
           },
         ];
       } else if (lower.includes("영상") || lower.includes("유튜브") || lower.includes("시연")) {
@@ -145,7 +141,7 @@ AI 24시 고객응대 솔루션 미가입자는 구글 계정으로 먼저 가�
         matchedLinks = [
           {
             title: "산업군별 세부 데모 시나리오 구성",
-            url: "https://docs.google.com/document/d/14d9Tx30szUcMHzbSB124MA6679XoEAxcgBhMuQQNzJ8/edit?usp=sharing",
+            url: "https://sites.google.com/view/ai-smart-agent/home",
           },
         ];
       }
