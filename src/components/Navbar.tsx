@@ -21,45 +21,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
-      {/* Top Fixed Guide Announcement Bar */}
-      <div className="bg-slate-900 text-white text-xs py-1.5 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2 text-[11px] sm:text-xs">
-          <div className="flex items-center gap-2">
-            <span className="px-1.5 py-0.2 rounded bg-blue-500 font-black text-white text-[10px]">
-              AI 24시 고객응대
-            </span>
-            <span className="text-slate-300">
-              미가입자는 구글 계정 가입 후 솔루션을 이용하실 수 있습니다.
-            </span>
-          </div>
-          <div className="flex items-center gap-3 font-semibold">
-            <a
-              href={COMPANY_INFO.googleSignUpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sky-300 hover:text-white flex items-center gap-1 transition-colors"
-              title="AI 24시 고객응대 미가입자 구글계정 가입"
-            >
-              <UserPlus className="w-3 h-3 text-sky-400" />
-              <span className="underline underline-offset-2">미가입자 구글가입</span>
-              <ExternalLink className="w-2.5 h-2.5" />
-            </a>
-            <span className="text-slate-600">|</span>
-            <a
-              href={COMPANY_INFO.aiChat24hUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-300 hover:text-white flex items-center gap-1 font-bold transition-colors"
-              title="24시간 AI 상담 실시간 1:1 대화방 바로가기"
-            >
-              <Sparkles className="w-3 h-3 text-amber-300" />
-              <span>24시간 AI 상담 바로가기</span>
-              <ExternalLink className="w-2.5 h-2.5" />
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-18 sm:h-20">
           {/* Brand Logo with Official MIRAGE AI Emblem */}
@@ -93,16 +54,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               대시보드
             </a>
             <a href="#features" className="hover:text-blue-600 transition-colors">
-              핵심기능 (제2장)
+              핵심기능
             </a>
             <a href="#procedure" className="hover:text-blue-600 transition-colors">
-              구축절차 (제3장)
+              구축절차
             </a>
             <a href="#pricing" className="hover:text-blue-600 transition-colors">
               요금안내
             </a>
             <a href="#adoption-guide" className="hover:text-blue-600 transition-colors text-amber-600 font-bold">
               도입안내
+            </a>
+            <a href="#cases" className="hover:text-blue-600 transition-colors text-blue-600 font-bold">
+              체험데모
             </a>
             <a 
               href={COMPANY_INFO.blogUrl} 
@@ -113,37 +77,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>블로그 안내</span>
               <ExternalLink className="w-3 h-3" />
             </a>
-            <a href="#contact" className="hover:text-blue-600 transition-colors text-blue-600">
-              상담신청
-            </a>
           </nav>
 
           {/* Desktop CTA Buttons */}
           <div className="hidden lg:flex items-center gap-2.5">
-            {/* Google Signup for non-members */}
-            <a
-              href={COMPANY_INFO.googleSignUpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200/90 rounded-lg transition-colors border border-slate-300"
-              title="AI 24시 고객응대 미가입자는 구글 계정 가입 후 솔루션을 이용하실 수 있습니다"
-            >
-              <UserPlus className="w-3.5 h-3.5 text-blue-600" />
-              <span>미가입자 구글가입</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
-            </a>
-
             {/* Direct 24시간 AI 상담 Link */}
             <a
               href={COMPANY_INFO.aiChat24hUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-black text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-black text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors shadow-xs"
               title="24시간 AI 상담 실시간 1:1 대화가 시작됩니다"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>24시간 AI 상담</span>
-              <ExternalLink className="w-3 h-3 text-blue-200 ml-0.5" />
+              <ExternalLink className="w-3 h-3 text-slate-400 ml-0.5" />
             </a>
 
             {/* Admin Lead Inquiries Button */}

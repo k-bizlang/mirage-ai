@@ -299,7 +299,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                       도입 상품 및 비용 구성
                     </label>
                     <span className="text-[11px] text-blue-600 font-bold">
-                      설치비 100만원 · 월 10만원 (약정 없음)
+                      설치비 100만원 · 월 12만원 (약정 없음)
                     </span>
                   </div>
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -309,9 +309,10 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                         <span className="px-2 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded-md">약정기간 없음</span>
                       </div>
                       <div className="text-[11px] text-slate-500 mt-1 space-y-0.5">
-                        <div>• 설치비: <strong>100만원</strong> (최초 1회 맞춤 구축 및 연동)</div>
-                        <div>• 월 유지관리비: <strong>10만원</strong> (24시 무중단 AI 클라우드 호스팅)</div>
-                        <div className="text-amber-700 font-medium">※ 구체적인 사항은 최종 견적 요청 하세요 / 자세한 사항은 전화 상담 하세요</div>
+                        <div>• 초기 구축비(최초 1회): <strong>설치비 100만 원</strong> (맞춤형 RAG 연동, 채널 최적화)</div>
+                        <div>• 월 정기 관리: <strong>월 12만 원</strong> (24시간 무중단 클라우드 호스팅 & 모니터링)</div>
+                        <div>• 약정 조건: <strong>약정 기간 없음</strong> (자유로운 이용)</div>
+                        <div className="text-amber-700 font-semibold pt-0.5">※ 모바일 대화형 디지털 전단지 제작 등 추가 옵션은 최종 견적을 통해 맞춤 산출됩니다.</div>
                       </div>
                     </div>
                   </div>

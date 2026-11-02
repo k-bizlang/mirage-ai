@@ -1,21 +1,11 @@
 import React, { useState } from "react";
 import { 
-  MessageCircle, 
   Bot, 
   User, 
-  Stethoscope, 
-  Home, 
-  Utensils, 
-  GraduationCap, 
-  Building2, 
-  Briefcase,
   Sparkles,
-  ArrowRight,
-  ShieldAlert,
-  FileCheck,
-  ExternalLink
+  FileCheck
 } from "lucide-react";
-import { CASE_STUDIES, DEEP_SCENARIOS, COMPANY_INFO } from "../data/content";
+import { DEEP_SCENARIOS } from "../data/content";
 
 interface CasesSectionProps {
   onOpenConsultant?: () => void;
@@ -25,15 +15,6 @@ interface CasesSectionProps {
 export const CasesSection: React.FC<CasesSectionProps> = ({ onScrollToContact }) => {
   const [selectedScenarioTab, setSelectedScenarioTab] = useState<string>("medical");
 
-  const iconMap: Record<string, React.ElementType> = {
-    Stethoscope,
-    Home,
-    Utensils,
-    GraduationCap,
-    Building2,
-    Briefcase,
-  };
-
   const activeScenario = DEEP_SCENARIOS.find((s) => s.id === selectedScenarioTab) || DEEP_SCENARIOS[0];
 
   return (
@@ -41,7 +22,7 @@ export const CasesSection: React.FC<CasesSectionProps> = ({ onScrollToContact })
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-16">
+        <div className="max-w-3xl mx-auto text-center space-y-3 mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-100/70 text-blue-700 text-xs font-bold uppercase tracking-wider border border-blue-200/60">
             <span>3. 적용사례 (Case Studies)</span>
           </div>
@@ -53,78 +34,56 @@ export const CasesSection: React.FC<CasesSectionProps> = ({ onScrollToContact })
           </p>
         </div>
 
-        {/* 6 Grid Industry Cards matching image.png */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {CASE_STUDIES.map((study) => {
-            const IconComp = iconMap[study.iconName] || Briefcase;
+        {/* 모바일 대화형 전단지 전용 체험 및 다운로드 퀵 바 */}
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-sky-900/10 via-blue-900/10 to-indigo-900/10 border-2 border-sky-400/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+          <div className="text-center sm:text-left">
+            <div className="flex items-center justify-center sm:justify-start gap-2 text-sm font-black text-slate-900">
+              <span className="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+              <span>스마트폰 9:16 풀스크린 대화형 디지털 전단지 라이브 체험</span>
+            </div>
+            <p className="text-xs text-slate-600 mt-0.5">
+              카카오톡 및 SNS 배포 시 고객이 화면을 터치하며 실시간 말풍선 상담과 예약을 진행하는 신개념 전단지입니다.
+            </p>
+          </div>
 
-            return (
-              <div
-                key={study.id}
-                className="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md hover:border-blue-300 transition-all p-6 flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <IconComp className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-extrabold text-base text-slate-900">
-                          {study.category}
-                        </h3>
-                        <span className="text-[11px] text-slate-500 font-medium">
-                          {study.title}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
-                      {study.tag}
-                    </span>
-                  </div>
+          {/* 모바일 대화형 전단지 열람 및 다운로드 버튼 */}
+          <a href="https://mirage-ai-widget.pages.dev/flyer_9.html" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             style={{
+               display: "inline-flex",
+               alignItems: "center",
+               gap: "8px",
+               background: "#0284C7",
+               color: "#FFFFFF",
+               fontWeight: 700,
+               fontSize: "14px",
+               padding: "12px 20px",
+               borderRadius: "10px",
+               textDecoration: "none",
+               boxShadow: "0 4px 12px rgba(2, 132, 199, 0.3)"
+             }}
+             className="shrink-0 hover:brightness-110 transition-all active:scale-95"
+             title="모바일 대화형 전단지 열람 및 다운로드"
+          >
+             📱 모바일 대화형 전단지 체험 및 다운로드
+          </a>
+        </div>
 
-                  {/* Dialogue Bubble Box */}
-                  <div className="space-y-3 bg-slate-50 rounded-xl p-4 border border-slate-100 text-xs">
-                    {/* User Question */}
-                    <div className="space-y-1">
-                      <span className="font-bold text-slate-500 flex items-center gap-1">
-                        <User className="w-3 h-3 text-slate-400" /> 고객 문의
-                      </span>
-                      <p className="text-slate-800 font-semibold bg-white p-2.5 rounded-lg border border-slate-200/70 shadow-2xs leading-relaxed">
-                        {study.userQuestion}
-                      </p>
-                    </div>
-
-                    {/* AI Answer */}
-                    <div className="space-y-1 pt-1">
-                      <span className="font-bold text-blue-600 flex items-center gap-1">
-                        <Bot className="w-3 h-3 text-blue-500" /> AI 즉시 응답
-                      </span>
-                      <p className="text-blue-900 font-medium bg-blue-50/80 p-2.5 rounded-lg border border-blue-200/60 leading-relaxed">
-                        {study.aiAnswer}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Bottom Card Action */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="text-slate-500">24시간 자동 응대</span>
-                  <a
-                    href={COMPANY_INFO.aiChat24hUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 font-bold hover:underline flex items-center gap-1"
-                    title="24시간 AI 상담 실시간 대화방에서 테스트하기"
-                  >
-                    <span>24시간 AI 상담에서 질문하기</span>
-                    <ExternalLink className="w-3 h-3 text-blue-500" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
+        {/* MIRAGE AI 6대 업종 체험 쇼케이스 섹션 */}
+        <div className="mb-14 w-full overflow-hidden rounded-2xl bg-white shadow-sm border border-slate-200/80">
+          <iframe 
+            src="https://mirage-ai-widget.pages.dev/demo.html" 
+            style={{ 
+              width: "100%", 
+              height: "880px", 
+              border: "none", 
+              borderRadius: "16px", 
+              boxShadow: "0 8px 24px rgba(0,0,0,0.06)" 
+            }}
+            title="MIRAGE AI 6대 업종 체험 데모"
+            className="w-full"
+          />
         </div>
 
         {/* Deep Industry Scenarios (24시간 AI 상담) */}

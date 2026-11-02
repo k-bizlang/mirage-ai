@@ -65,13 +65,22 @@ export const OfficialAgentBanner: React.FC<OfficialAgentBannerProps> = () => {
                   <p className="text-slate-400 leading-relaxed">미가입자는 구글 계정으로 먼저 가입 후 솔루션을 이용하실 수 있습니다.</p>
                 </a>
 
-                <div className="bg-slate-800/60 p-4 rounded-2xl border border-slate-700 text-xs text-left">
-                  <div className="font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center font-black text-[10px]">2</span>
-                    <span>AI 상담원 접속</span>
+                <a
+                  href={COMPANY_INFO.aiChat24hUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-slate-800/90 hover:bg-slate-800 p-4 rounded-2xl border-2 border-slate-700 hover:border-blue-400 transition-all text-xs block group text-left"
+                  title="24시간 AI 상담 바로가기"
+                >
+                  <div className="font-bold text-sky-400 mb-1.5 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-5 h-5 rounded-full bg-blue-500/20 text-sky-400 flex items-center justify-center font-black text-[10px] border border-blue-400/40">2</span>
+                      <span className="text-slate-200 group-hover:text-white">24시간 AI 상담 바로가기</span>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-sky-400 transition-colors" />
                   </div>
                   <p className="text-slate-400 leading-relaxed">공식 링크를 통해 24시간 실시간 1:1 대화방으로 즉시 입장합니다.</p>
-                </div>
+                </a>
 
                 <div className="bg-slate-800/60 p-4 rounded-2xl border border-slate-700 text-xs text-left">
                   <div className="font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
@@ -104,10 +113,10 @@ export const OfficialAgentBanner: React.FC<OfficialAgentBannerProps> = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-xl shadow-blue-600/30 transition-all hover:shadow-blue-500/50 active:scale-95 group border border-blue-400/30"
-                  title="24시간 AI 상담 실시간 1:1 대화방으로 즉시 연결됩니다"
+                  title="24시간 AI 상담 바로가기"
                 >
                   <Sparkles className="w-4 h-4 text-amber-300 group-hover:rotate-12 transition-transform" />
-                  <span>2단계 · 24시간 AI 상담 바로가기</span>
+                  <span>24시간 AI 상담 바로가기</span>
                   <ExternalLink className="w-4 h-4 ml-1" />
                 </a>
               </div>

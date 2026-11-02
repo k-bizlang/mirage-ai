@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { UserPlus, Sparkles, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { Phone, Sparkles, ExternalLink, ChevronDown, ChevronUp, ArrowRight } from "lucide-react";
 import { COMPANY_INFO } from "../data/content";
 import { MirageLogo } from "./MirageLogo";
 
@@ -9,6 +9,13 @@ interface FixedQuickBarProps {
 
 export const FixedQuickBar: React.FC<FixedQuickBarProps> = () => {
   const [isMinimized, setIsMinimized] = useState(false);
+
+  const scrollToContact = () => {
+    const el = document.getElementById("contact");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <aside aria-label="빠른 실행 바" className="fixed bottom-0 sm:bottom-3 left-0 right-0 z-40 px-2 sm:px-4 pointer-events-none transition-all duration-300">
@@ -20,11 +27,11 @@ export const FixedQuickBar: React.FC<FixedQuickBarProps> = () => {
             <div className="flex items-center gap-2.5 text-xs font-bold">
               <MirageLogo size="xs" />
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-slate-200">[고정 바로가기] 미가입자 구글 가입 &amp; 24시간 AI 상담</span>
+              <span className="text-slate-200">[MIRAGE AI] 24시간 실시간 고객응대 &amp; 빠른 상담</span>
             </div>
             <button
               onClick={() => setIsMinimized(false)}
-              className="flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors"
+              className="flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-white bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors cursor-pointer"
             >
               <span>빠른 실행 열기</span>
               <ChevronUp className="w-3.5 h-3.5" />
@@ -43,7 +50,7 @@ export const FixedQuickBar: React.FC<FixedQuickBarProps> = () => {
                       24시간 무중단
                     </span>
                     <span className="text-xs sm:text-sm font-black text-slate-900 tracking-tight">
-                      MIRAGE AI 고객응대 솔루션 빠른 접속
+                      MIRAGE AI 고객응대 솔루션
                     </span>
                     <button
                       onClick={() => setIsMinimized(true)}
@@ -54,30 +61,33 @@ export const FixedQuickBar: React.FC<FixedQuickBarProps> = () => {
                     </button>
                   </div>
                   <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-tight">
-                    <span className="text-blue-700 font-bold">미가입자</span>는 구글 계정으로 먼저 가입 후 <span className="font-bold text-slate-800">24시간 AI 상담</span>을 바로 이용하실 수 있습니다.
+                    기존 홈페이지 코드 1줄 위젯 장착 &amp; 모바일 대화형 디지털 전단지 실시간 상담
                   </p>
                 </div>
               </div>
 
-              {/* Action Buttons: Google Sign-up & 24h AI Chat */}
+              {/* Action Buttons: Phone Call & 24h AI Chat & Quote */}
               <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                {/* Button 1: 미가입자 구글계정 가입 */}
+                {/* Button 1: 전화 상담 */}
                 <a
-                  id="fixed-bar-signup-btn"
-                  href={COMPANY_INFO.googleSignUpUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={COMPANY_INFO.telLink}
                   className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/90 text-slate-800 text-xs sm:text-sm font-bold border border-slate-300 shadow-xs transition-all active:scale-95 group"
-                  title="AI 24시 고객응대 미가입자는 구글 계정으로 가입 후 이용 가능합니다"
+                  title="직통전화 상담"
                 >
-                  <div className="w-4 h-4 rounded-full bg-white flex items-center justify-center text-[10px] font-bold text-slate-800 shrink-0">
-                    G
-                  </div>
-                  <span className="truncate">구글계정 가입 (미가입자)</span>
-                  <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-slate-600 shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-emerald-600 group-hover:scale-110 transition-transform" />
+                  <span className="truncate">{COMPANY_INFO.phone}</span>
                 </a>
 
-                {/* Button 2: 24시간 AI 상담 실시간 대화 */}
+                {/* Button 2: 최종 견적 및 무료 상담 신청 */}
+                <button
+                  onClick={scrollToContact}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all active:scale-95 cursor-pointer"
+                >
+                  <span>최종 견적 문의</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+
+                {/* Button 3: 24시간 AI 상담 실시간 대화 */}
                 <a
                   id="fixed-bar-ai-chat-btn"
                   href={COMPANY_INFO.aiChat24hUrl}
@@ -87,7 +97,7 @@ export const FixedQuickBar: React.FC<FixedQuickBarProps> = () => {
                   title="24시간 AI 상담 실시간 1:1 대화방으로 즉시 연결됩니다"
                 >
                   <Sparkles className="w-4 h-4 text-amber-300 animate-pulse shrink-0" />
-                  <span className="truncate">24시간 AI 상담 바로가기</span>
+                  <span className="truncate">24시간 AI 상담</span>
                   <ExternalLink className="w-3.5 h-3.5 text-blue-100 group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </a>
 

@@ -70,7 +70,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
             </div>
           </div>
 
-          {/* 3 Core Pricing Pillars: 설치비 100만원 / 월 유지관리비 10만원 / 약정기간 없음 */}
+          {/* 3 Core Pricing Pillars: 설치비 100만 원 / 월 12만 원 / 약정 기간 없음 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             
             {/* 1. 설치비 100만원 */}
@@ -80,14 +80,14 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
               </div>
               <span className="text-xs font-bold text-slate-400 block">초기 구축비 (최초 1회)</span>
               <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                설치비 <span className="text-sky-400">100만원</span>
+                설치비 <span className="text-sky-400">100만 원</span>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed pt-1">
-                사업장 맞춤형 FAQ &amp; 매뉴얼 데이터 RAG 연동, 채널(홈페이지·카카오톡) 임베딩 및 최적화
+                사업장 맞춤형 FAQ &amp; 매뉴얼 데이터 RAG 연동, 채널 최적화
               </p>
             </div>
 
-            {/* 2. 월 유지관리비 10만원 */}
+            {/* 2. 월 정기 관리 12만원 */}
             <div className="rounded-2xl bg-gradient-to-b from-blue-950/40 to-slate-950/80 border-2 border-blue-500/60 p-6 text-center space-y-3 relative shadow-lg shadow-blue-500/10">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-black px-3 py-0.5 rounded-full shadow">
                 월 정기 관리
@@ -97,10 +97,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
               </div>
               <span className="text-xs font-bold text-blue-200 block">월간 클라우드 운영</span>
               <div className="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight">
-                월 <span className="text-white">10만원</span>
+                월 <span className="text-white">12만 원</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed pt-1">
-                24시간 365일 무중단 AI 클라우드 인프라 호스팅, 실시간 응답 모니터링 및 시나리오 지속 업데이트
+                24시간 무중단 클라우드 호스팅, 모니터링 및 시나리오 지속 업데이트
               </p>
             </div>
 
@@ -109,32 +109,63 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
               <div className="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mx-auto">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <span className="text-xs font-bold text-slate-400 block">계약 부담 제로</span>
+              <span className="text-xs font-bold text-slate-400 block">약정 조건</span>
               <div className="text-3xl sm:text-4xl font-black text-emerald-300 tracking-tight">
-                약정기간 없음
+                약정 기간 없음
               </div>
               <p className="text-xs text-slate-400 leading-relaxed pt-1">
-                의무 사용 기간이나 해지 위약금이 일체 없어 부담 없이 필요한 기간 동안 자유롭게 이용 가능
+                자유로운 이용 (위약금 및 의무 사용 기간 일체 없음)
               </p>
             </div>
 
           </div>
 
-          {/* User Requested Required Notice Highlight Box */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-amber-500/10 border-2 border-amber-400/50 text-amber-100 space-y-2 mb-8">
+          {/* 상세 및 추가 옵션 안내 박스 */}
+          <div className="p-6 sm:p-7 rounded-2xl bg-slate-950/80 border-2 border-amber-400/40 text-amber-100 space-y-3 mb-8 shadow-inner">
             <div className="flex items-center gap-2 text-sm sm:text-base font-black text-amber-300">
               <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
-              <span>도입 상세 안내</span>
+              <span>상세 및 추가 옵션 안내</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-sm sm:text-base font-bold">
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-950/60 border border-amber-400/30">
-                <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>구체적인 사항은 최종 견적 요청 하세요</span>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
+              기본형(홈페이지 위젯) 외 대화형 디지털 전단지 신규 디자인 제작, 다채널 CRM 연동 등 상세 맞춤 구성은 사업장 요건에 따라 <strong className="text-amber-300 font-extrabold">[최종 견적 문의]</strong>를 통해 산출됩니다.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm font-semibold text-slate-300">
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>구체적인 사항은 최종 견적을 요청해 주세요.</span>
               </div>
-              <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-950/60 border border-amber-400/30">
-                <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>자세한 사항은 전화 상담 하세요</span>
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>자세한 사항은 전화 상담으로 신속히 안내해 드립니다.</span>
               </div>
+            </div>
+
+            {/* 모바일 대화형 전단지 열람 및 다운로드 버튼 */}
+            <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-xs text-sky-200">
+                ⚡ 9:16 모바일 풀스크린 대화형 디지털 전단지 샘플을 직접 체험해 보세요.
+              </span>
+              <a href="https://mirage-ai-widget.pages.dev/flyer_9.html" 
+                 target="_blank" 
+                 rel="noopener noreferrer"
+                 style={{
+                   display: "inline-flex",
+                   alignItems: "center",
+                   gap: "8px",
+                   background: "#0284C7",
+                   color: "#FFFFFF",
+                   fontWeight: 700,
+                   fontSize: "14px",
+                   padding: "12px 20px",
+                   borderRadius: "10px",
+                   textDecoration: "none",
+                   boxShadow: "0 4px 12px rgba(2, 132, 199, 0.3)"
+                 }}
+                 className="shrink-0 hover:brightness-110 transition-all active:scale-95 text-center"
+                 title="모바일 대화형 전단지 열람 및 다운로드"
+              >
+                 📱 모바일 대화형 전단지 체험 및 다운로드
+              </a>
             </div>
           </div>
 
@@ -143,8 +174,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) 
             {/* Primary Action Button */}
             <button
               id="pricing-quote-request-btn"
-              onClick={() => onSelectPlan("MIRAGE AI 맞춤 도입 (설치비 100만원 / 월 10만원)")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-sm sm:text-base font-black text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 transition-all active:scale-95"
+              onClick={() => onSelectPlan("MIRAGE AI 기본형 (설치비 100만원 / 월 12만원)")}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-sm sm:text-base font-black text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 transition-all active:scale-95 cursor-pointer"
             >
               <span>최종 견적 요청 및 무료 상담 신청</span>
               <ArrowRight className="w-4 h-4" />

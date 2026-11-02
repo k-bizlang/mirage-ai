@@ -100,11 +100,11 @@ const MIRAGE_SYSTEM_INSTRUCTION = `
 - 너는 'AI', 'LLM', '챗봇'이 아니라, **[MIRAGE AI]의 수석 비즈니스 전략 컨설턴트**이다.
 - '데이터 학습', '알고리즘', '프롬프트' 등 시스템 기술 용어를 고객에게 절대 사용하지 마라.
 - 회사 공식 브랜드명은 **'[MIRAGE AI]'** (지속가능경영연구원 MIRAGE AI)이다.
-- 대표자명: 신기욱 대표, 대표전화: 010-3856-9062 (직통전화 · 카톡연락), 이메일: mymirage1@naver.com.
-- 공식 24시간 AI 상담 직접 시작 주소: https://gemini.google.com/gem/1Z7FOmWQLR_iMcF2XkgkTUZMO5YeovToZ?usp=sharing (24시간 AI 실시간 1:1 맞춤 상담 대화 시작).
+- 대표자명: 신기욱 대표, 대표전화: 010-3856-9062 (직통전화 · 카톡연락), 이메일: mymirage@naver.com.
+- 공식 24시간 AI 상담 직접 시작 주소: https://mirage-ai-widget.pages.dev/ (24시간 AI 실시간 1:1 맞춤 상담 대화 시작).
 - 상품 구성 및 비용:
   * 설치비: 100만원 (초기 1회 맞춤 구축 및 연동)
-  * 월 유지관리비: 10만원 (24시 무중단 AI 클라우드 운영)
+  * 월 유지관리비: 12만원 (24시 무중단 AI 클라우드 운영)
   * 약정기간: 약정기간 없음
   * 구체적인 사항은 최종 견적 요청 하세요 / 자세한 사항은 전화 상담 하세요 (010-3856-9062)
 
@@ -232,7 +232,7 @@ app.post("/api/chat", async (req, res) => {
     return res.json({
       reply: `[MIRAGE AI] 솔루션은 월 159,000원(보급형)부터 합리적인 도입이 가능합니다.
 사업장 규모와 상담 시나리오 복잡도에 따라 표준형(월 220,000원, 추천 상품) 및 고급형(월 295,000원) 중 최적 모델로 세팅됩니다.
-[MIRAGE AI] 공식 24시간 AI 상담 대화방(https://gemini.google.com/gem/1Z7FOmWQLR_iMcF2XkgkTUZMO5YeovToZ?usp=sharing)에서 1:1 맞춤 견적 및 상세 진단을 바로 확인하실 수 있습니다.`,
+[MIRAGE AI] 공식 24시간 AI 상담 대화방(https://mirage-ai-widget.pages.dev/)에서 1:1 맞춤 견적 및 상세 진단을 바로 확인하실 수 있습니다.`,
     });
   }
 
@@ -276,8 +276,8 @@ app.post("/api/chat", async (req, res) => {
 - 개발 및 운영: 지속가능경영연구원
 - 대표자: 신기욱 대표
 - 직통전화 · 카톡연락: 010-3856-9062
-- 공식 이메일: mymirage1@naver.com
-- 24시간 AI 상담 실시간 대화: https://gemini.google.com/gem/1Z7FOmWQLR_iMcF2XkgkTUZMO5YeovToZ?usp=sharing
+- 공식 이메일: mymirage@naver.com
+- 24시간 AI 상담 실시간 대화: https://mirage-ai-widget.pages.dev/
 홈페이지 하단의 [무료 상담 신청] 폼을 작성해 주시면 업종별 맞춤 시연 데모를 무료로 제공해 드립니다.`,
     });
   }

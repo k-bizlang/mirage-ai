@@ -32,24 +32,12 @@ export const Footer: React.FC<FooterProps> = ({ onScrollToContact, onOpenAdmin }
             </div>
             <p className="text-slate-400 text-xs sm:text-sm max-w-md leading-relaxed">
               24시간 쉬지 않는 비즈니스 맞춤형 자동 고객 응대 솔루션. 
-              미가입자는 구글 계정으로 먼저 가입 후 24시간 AI 상담을 편리하게 이용하실 수 있습니다.
+              홈페이지 위젯 및 대화형 모바일 디지털 전단지로 고객 상담과 예약을 자동화합니다.
             </p>
           </div>
 
           {/* Direct Support & Agent Links */}
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={COMPANY_INFO.googleSignUpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 transition-colors"
-              title="미가입자 구글계정 가입"
-            >
-              <UserPlus className="w-4 h-4 text-sky-400" />
-              <span>미가입자 구글가입</span>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
-            </a>
-
             <a
               href={COMPANY_INFO.aiChat24hUrl}
               target="_blank"

@@ -17,19 +17,20 @@ export const COMPANY_INFO = {
   phone: "010-3856-9062",
   phoneLabel: "직통전화 · 카톡연락",
   telLink: "tel:01038569062",
-  email: "mymirage1@naver.com",
-  mailLink: "mailto:mymirage1@naver.com",
+  email: "mymirage@naver.com",
+  mailLink: "mailto:mymirage@naver.com",
   // 공식 링크 모음
   blogUrl: "https://blog.naver.com/mymirage1",
   demoVideoUrl: "https://youtu.be/pI4yGvPkHns",
   officialWebsiteUrl: "https://mirage-ai-phi.vercel.app/",
   scenarioSiteUrl: "https://sites.google.com/view/ai-smart-agent/home",
   driveFolderUrl: "https://drive.google.com/drive/folders/1CKY8sFN6pC5P0w0vBsE_Kfycmy8G2m2C?usp=drive_link",
+  flyerInteractiveUrl: "https://mirage-ai-widget.pages.dev/flyer_9.html",
   // 미가입자 구글계정 가입/로그인 링크
   googleSignUpUrl: "https://accounts.google.com/AccountChooser?continue=https://gemini.google.com/",
-  // 24시간 AI 상담 실시간 대화 링크 (통일)
-  aiChat24hUrl: "https://gemini.google.com/gem/1Z7FOmWQLR_iMcF2XkgkTUZMO5YeovToZ?usp=sharing",
-  externalAgentUrl: "https://gemini.google.com/gem/1Z7FOmWQLR_iMcF2XkgkTUZMO5YeovToZ?usp=sharing",
+  // 24시간 AI 상담 실시간 대화 링크 (공식 위젯 주소)
+  aiChat24hUrl: "https://mirage-ai-widget.pages.dev/",
+  externalAgentUrl: "https://mirage-ai-widget.pages.dev/",
   operatingHours: "평일 09:00 - 18:00 (AI 고객응대: 24시간 365일 무휴)",
   footerCopyrightNotice: "MIRAGE AI | 지속가능경영연구원 (Ulsan Office) | C-2026-017543 호",
 };
@@ -223,17 +224,17 @@ export const CHAPTER_3_PROCEDURE = {
 // 제4장: 합리적인 도입 플랜 (약정기간 없음)
 export const CHAPTER_4_PRICING = {
   chapter: "제4장: 합리적인 도입 플랜 (약정기간 없음)",
-  headline: "설치비 100만원 · 월 유지관리비 10만원 (약정기간 없음)",
+  headline: "설치비 100만원 · 월 정기 관리 12만원 (약정기간 없음)",
   valueHighlight: "구체적인 사항은 최종 견적 요청 하세요 · 자세한 사항은 전화 상담 하세요",
   structures: [
     {
       id: "setup",
-      category: "설치비 (최초 1회)",
-      tag: "100만원",
-      highlight: "설치비 100만원 (초기 1회)",
+      category: "초기 구축비 (최초 1회)",
+      tag: "설치비 100만 원",
+      highlight: "설치비 100만 원 (최초 1회)",
       features: [
-        "기업 맞춤형 AI 시나리오 및 FAQ 정밀 데이터 연동",
-        "자사 홈페이지, 카카오톡 채널 임베딩 지원",
+        "사업장 맞춤형 FAQ & 매뉴얼 데이터 RAG 연동",
+        "채널(홈페이지·블로그·카카오톡) 연동 최적화",
         "Hallucination 방지 및 전문 상담 프롬프트 튜닝",
         "초기 운영 가이드라인 및 관리자 교육",
       ],
@@ -241,14 +242,14 @@ export const CHAPTER_4_PRICING = {
     },
     {
       id: "monthly",
-      category: "월 유지관리비",
-      tag: "월 10만원 (약정 없음)",
-      highlight: "월 유지관리비 10만원",
+      category: "월 정기 관리",
+      tag: "월 12만 원 (약정 없음)",
+      highlight: "월 정기 관리 12만 원",
       features: [
         "24시간 365일 무중단 AI 클라우드 인프라 호스팅",
         "실시간 고객 문의 응대 및 데이터 모니터링",
-        "상담 시나리오 및 답변 지속 유지보수",
-        "약정기간 없음 (위약금 및 의무 사용 기간 없음)",
+        "상담 시나리오 및 답변 지속 업데이트",
+        "약정 조건: 약정 기간 없음 (자유로운 이용)",
       ],
       icon: "CloudCog",
     },
@@ -551,6 +552,11 @@ export const OFFICIAL_RESOURCES = [
     title: "산업군별 세부 데모 시나리오 구성",
     url: "https://sites.google.com/view/ai-smart-agent/home",
     type: "시나리오",
+  },
+  {
+    title: "📱 모바일 대화형 전단지 체험 및 다운로드",
+    url: "https://mirage-ai-widget.pages.dev/flyer_9.html",
+    type: "디지털전단지",
   },
   {
     title: "MIRAGE AI 공식 자료실 & 다운로드",
