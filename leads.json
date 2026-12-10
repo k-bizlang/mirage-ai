@@ -1,26 +1,30 @@
 [
   {
     "id": "lead-sample-1",
-    "companyName": "미라지 연세치과의원",
+    "companyName": "연세미라지 치과의원",
     "contactName": "최원장",
-    "phone": "010-3856-9062",
-    "industry": "병원 · 의원",
-    "plan": "표준형",
-    "message": "야간 및 주말 비보험 진료 문의와 예약 일정 자동 접수 도입 원합니다.",
-    "createdAt": "2026-10-21T22:47:47.661Z",
+    "phone": "010-2585-7349",
+    "industry": "병·의원 (메디컬)",
+    "plan": "고급형 (월 99,000원)",
+    "contractTerm": "12개월 약정 (15% 할인)",
+    "inquiryType": "trial",
+    "message": "야간 진료 24시간 AI 자동 응대와 구글 캘린더 실시간 예약 연동 10일 무료체험 신청합니다.",
+    "createdAt": "2026-12-09T09:30:00.000Z",
     "status": "new",
-    "adminMemo": "야간 시나리오 구축 제안서 송부 요망"
+    "adminMemo": "무료체험 링크 발송 및 9:16 전단지 시안 안내 예정"
   },
   {
     "id": "lead-sample-2",
-    "companyName": "솔바람 힐링 펜션",
-    "contactName": "박대표",
+    "companyName": "에듀플러스 수학학원",
+    "contactName": "박원장",
     "phone": "010-9876-5432",
-    "industry": "펜션 · 숙박업",
-    "plan": "보급형",
-    "message": "입실시간 바베큐장 이용 안내를 24시간 문자로 자동 답변하고 싶습니다.",
-    "createdAt": "2026-10-21T00:47:47.662Z",
+    "industry": "학원 · 교육기관",
+    "plan": "고급형 (월 99,000원)",
+    "contractTerm": "24개월 약정 (50% 할인)",
+    "inquiryType": "adoption",
+    "message": "수강료 및 레벨테스트 예약 자동화와 자사 블로그 AI 상담창 추가 장착 문의드립니다.",
+    "createdAt": "2026-12-08T14:20:00.000Z",
     "status": "contacting",
-    "adminMemo": "전화 1차 상담 완료, 시연 링크 문자 발송"
+    "adminMemo": "1차 상담 완료, 24개월 반값 할인 견적 전달"
   }
 ]

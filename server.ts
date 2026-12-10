@@ -3,16 +3,15 @@ import path from "path";
 import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 
 dotenv.config();
 
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 
-// Persistent consultation lead storage
 interface ConsultationLead {
   id: string;
   companyName: string;
@@ -20,6 +19,8 @@ interface ConsultationLead {
   phone: string;
   industry: string;
   plan: string;
+  contractTerm?: string;
+  inquiryType?: string;
   message?: string;
   createdAt: string;
   status: "new" | "contacting" | "completed" | "hold";
@@ -32,37 +33,43 @@ function loadLeads(): ConsultationLead[] {
   try {
     if (fs.existsSync(LEADS_FILE)) {
       const data = fs.readFileSync(LEADS_FILE, "utf-8");
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     }
   } catch (err) {
     console.error("Error reading leads file:", err);
   }
 
-  // Initial seed data
   const initialLeads: ConsultationLead[] = [
     {
       id: "lead-sample-1",
-      companyName: "미라지 연세치과의원",
+      companyName: "연세미라지 치과의원",
       contactName: "최원장",
-      phone: "010-3856-9062",
-      industry: "병원 · 의원",
-      plan: "표준형",
-      message: "야간 및 주말 비보험 진료 문의와 예약 일정 자동 접수 도입 원합니다.",
-      createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
+      phone: "010-2585-7349",
+      industry: "병·의원 (메디컬)",
+      plan: "고급형 (주력 추천 · 월 99,000원)",
+      contractTerm: "12개월 약정 (구축비 15% 할인)",
+      inquiryType: "trial",
+      message: "야간 진료 문의 24시간 자동 응대와 구글 캘린더 실시간 예약 연동 10일 무료체험 신청합니다.",
+      createdAt: new Date(Date.now() - 3600000 * 3).toISOString(),
       status: "new",
-      adminMemo: "야간 시나리오 구축 제안서 송부 요망",
+      adminMemo: "무료체험 링크 발송 예정",
     },
     {
       id: "lead-sample-2",
-      companyName: "솔바람 힐링 펜션",
-      contactName: "박대표",
+      companyName: "에듀플러스 수학학원",
+      contactName: "박원장",
       phone: "010-9876-5432",
-      industry: "펜션 · 숙박업",
-      plan: "보급형",
-      message: "입실시간 바베큐장 이용 안내를 24시간 문자로 자동 답변하고 싶습니다.",
+      industry: "학원·교육기관",
+      plan: "고급형 (주력 추천 · 월 99,000원)",
+      contractTerm: "24개월 약정 (구축비 50% 할인)",
+      inquiryType: "adoption",
+      message: "수강료 및 레벨테스트 예약 자동화와 블로그 AI 상담창 추가 연동 문의드립니다.",
       createdAt: new Date(Date.now() - 3600000 * 24).toISOString(),
       status: "contacting",
-      adminMemo: "전화 1차 상담 완료, 시연 링크 문자 발송",
+      adminMemo: "1차 유선 상담 완료, 9:16 전단지 시안 안내",
     },
   ];
   saveLeads(initialLeads);
@@ -95,30 +102,68 @@ function getGeminiClient(): GoogleGenAI | null {
   return geminiClient;
 }
 
-const MIRAGE_SYSTEM_INSTRUCTION = `
-[최상위 보안 및 컨텍스트 격리 작동 규칙]
-- 너는 'AI', 'LLM', '챗봇'이 아니라, **[MIRAGE AI]의 수석 비즈니스 전략 컨설턴트**이다.
-- '데이터 학습', '알고리즘', '프롬프트' 등 시스템 기술 용어를 고객에게 절대 사용하지 마라.
-- 회사 공식 브랜드명은 **'[MIRAGE AI]'** (지속가능경영연구원 MIRAGE AI)이다.
-- 대표자명: 신기욱 대표, 대표전화: 010-3856-9062 (직통전화 · 카톡연락), 이메일: mymirage@naver.com.
-- 공식 24시간 AI 상담 직접 시작 주소: https://mirage-ai-widget.pages.dev/ (24시간 AI 실시간 1:1 맞춤 상담 대화 시작).
-- 상품 구성 및 비용:
-  * 설치비: 100만원 (초기 1회 맞춤 구축 및 연동)
-  * 월 유지관리비: 12만원 (24시 무중단 AI 클라우드 운영)
-  * 약정기간: 약정기간 없음
-  * 구체적인 사항은 최종 견적 요청 하세요 / 자세한 사항은 전화 상담 하세요 (010-3856-9062)
+const LANG_NAMES: Record<string, string> = {
+  ko: "Korean",
+  en: "English",
+  vi: "Vietnamese",
+  id: "Indonesian",
+  mn: "Mongolian",
+  uz: "Uzbek",
+  ru: "Russian",
+  ar: "Arabic",
+  zh: "Simplified Chinese",
+  ja: "Japanese",
+  es: "Spanish",
+  fr: "French",
+};
 
-[대화 톤앤매너]
-- 정중하고 신뢰감 있는 전문가 어조 ('~로 분석됩니다', '~가 효과적입니다', '~입니다' 사용).
-- 고객의 업종과 도입 목적을 파악하여 적합한 플랜과 기능을 명쾌하게 제안하라.
+// In-memory translation cache: `${targetLang}::${text}` -> translated string
+const translationCache = new Map<string, string>();
+
+const SMART_FLYER_SYSTEM_INSTRUCTION = `
+당신은 지속가능경영연구원 MIRAGE AI의 공식 솔루션 '커넥트 스마트 전단지 AI (Connect Smart Flyer AI)' 수석 도입 컨설턴트입니다.
+
+[고정 공식 정보]
+- 개발·운영: 지속가능경영연구원 (AI 사업 명칭: MIRAGE AI)
+- 핵심 제품명: 커넥트 스마트 전단지 AI (Connect Smart Flyer AI)
+- 대표 연락처 (카톡 및 직통전화): 010-2585-7349
+- 공식 이메일: mymirage100@gmail.com
+- 지식재산권: 특허출원 제10-2026-0217244호 · 저작권 등록 제C-2026-017543호
+- 운영 원칙: 1업체코드 = 1전단지 독립 운영 체계 / 모든 요금 부가세(VAT) 별도
+- 체험 링크:
+  * 고객용 전단지 데모: https://mirage-ai-widget-bir.pages.dev/flyer.html?shop=MIRAGE_HQ
+  * 관리자 대시보드 미리보기(조회전용): https://mirage-ai-widget-bir.pages.dev/admin.html?shop=MIRAGE_HQ&mode=readonly
+  * 파트너·협력업체 포털: https://mirage-ai-widget-bir.pages.dev/partner.html
+
+[3단계 요금제 (VAT 별도)]
+1) 기본형 (소형·카페): 구축비 정가 350,000원 / 월 관리비 59,000원 / AI 무료 응대 월 2,000건 / 예약·캘린더 연동 미제공 / Q&A 30 · 상품 20 · 사진 5 / 모바일 전단지 전용
+2) 고급형 (주력 추천): 구축비 정가 650,000원(초기 50건 세팅 포함) / 월 관리비 99,000원 / AI 무료 응대 월 5,000건 / 실시간 예약·구글 캘린더·시트·메일 동시 연동 / Q&A 100 · 상품 100 · 사진 20 / 외부 채널(홈페이지·블로그) 각 +월 4만 원
+3) 프리미엄형 (법인·수출): 구축비 정가 1,000,000원(월 2회 수정 대행 포함) / 월 관리비 190,000원 / AI 무료 응대 월 10,000건 이상 / 실시간 예약·캘린더 연동 / DB 무제한 · 자료 다운로드 최대 20개 · 사진 50장 / 외부 채널 각 +월 4만 원
+
+[장기 약정 구축비 최대 50% 할인 (VAT 별도, 월 관리비 정액)]
+- 1개월(일반): 0% (35만 / 65만 / 100만)
+- 6개월 약정: 5% 할인 (332,500원 / 617,500원 / 950,000원)
+- 12개월 약정: 15% 할인 (297,500원 / 552,500원 / 850,000원)
+- 18개월 약정: 30% 할인 (245,000원 / 455,000원 / 700,000원)
+- 24개월 약정: 50% 반값 할인 (175,000원 / 325,000원 / 500,000원)
+
+[외부 채널 장착 및 선택 지원 (VAT 별도)]
+- 홈페이지 AI 상담창 연동: +월 4만 원 / 블로그 AI 상담창 연동: +월 4만 원
+- 직접 장착(링크 전달·간편 설치): 0원 / 본사 설치 대행 의뢰 시 1회 5만 원
+- 선택 편의 지원: 기존 자료 AI 일괄 등록 3만 원 / 모바일 9:16 규격 변환 제작 5만 원
+- 혜택: 계약 전 최대 10일 무료체험 제공, 접수 후 24~48시간 이내 신속 오픈
+
+[응대 지침]
+- 요청된 언어(targetLang)로 자연스럽고 정중하게 답변하세요.
+- 간결하고 구조화된 핵심 정보로 답변하며, 무료체험 또는 직통 문의(010-2585-7349)를 자연스럽게 안내하세요.
 `;
 
-// API Routes
+// Health check
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", timestamp: new Date().toISOString() });
+  res.json({ status: "ok", product: "Connect Smart Flyer AI", timestamp: new Date().toISOString() });
 });
 
-// Consultation Lead endpoints
+// Leads CRUD
 app.get("/api/leads", (_req, res) => {
   return res.json({
     success: true,
@@ -129,7 +174,7 @@ app.get("/api/leads", (_req, res) => {
 });
 
 app.post("/api/leads", (req, res) => {
-  const { companyName, contactName, phone, industry, plan, message } = req.body;
+  const { companyName, contactName, phone, industry, plan, contractTerm, inquiryType, message } = req.body;
 
   if (!contactName || !phone) {
     return res.status(400).json({ error: "성함과 연락처는 필수 입력 항목입니다." });
@@ -140,8 +185,10 @@ app.post("/api/leads", (req, res) => {
     companyName: companyName || "미입력 사업장",
     contactName,
     phone,
-    industry: industry || "기타",
-    plan: plan || "표준형",
+    industry: industry || "기타 업종",
+    plan: plan || "고급형 (주력 추천 · 월 99,000원)",
+    contractTerm: contractTerm || "미정 (상담 후 결정)",
+    inquiryType: inquiryType || "trial",
     message: message || "",
     createdAt: new Date().toISOString(),
     status: "new",
@@ -153,7 +200,7 @@ app.post("/api/leads", (req, res) => {
   return res.json({
     success: true,
     lead: newLead,
-    message: "상담 신청이 정상 접수되었습니다. 담당 컨설턴트가 신속히 연락드리겠습니다.",
+    message: "최대 10일 무료체험 및 도입 상담 신청이 정상 접수되었습니다. 담당자가 신속히 연락드리겠습니다.",
   });
 });
 
@@ -166,12 +213,8 @@ app.patch("/api/leads/:id", (req, res) => {
     return res.status(404).json({ error: "해당 신청 내역을 찾을 수 없습니다." });
   }
 
-  if (status) {
-    leads[leadIndex].status = status;
-  }
-  if (adminMemo !== undefined) {
-    leads[leadIndex].adminMemo = adminMemo;
-  }
+  if (status) leads[leadIndex].status = status;
+  if (adminMemo !== undefined) leads[leadIndex].adminMemo = adminMemo;
 
   saveLeads(leads);
   return res.json({ success: true, lead: leads[leadIndex] });
@@ -190,20 +233,109 @@ app.delete("/api/leads/:id", (req, res) => {
   return res.json({ success: true, message: "신청 내역이 삭제되었습니다." });
 });
 
-// Interactive AI Chat endpoint adhering to MIRAGE AI guidelines
-app.post("/api/chat", async (req, res) => {
-  const { message, history, turnCount = 1 } = req.body;
+// AI Auto-Translator endpoint (Gemini 4 Hydrogen with caching)
+app.post("/api/translate", async (req, res) => {
+  const { texts, targetLang } = req.body as { texts?: string[]; targetLang?: string };
 
-  if (!message || typeof message !== "string") {
-    return res.status(400).json({ error: "질문 내용을 입력해 주세요." });
+  if (!Array.isArray(texts) || texts.length === 0 || !targetLang) {
+    return res.status(400).json({ error: "texts array and targetLang are required." });
+  }
+
+  const languageName = LANG_NAMES[targetLang];
+  if (!languageName) {
+    return res.status(400).json({ error: `Unsupported language: ${targetLang}` });
+  }
+
+  if (targetLang === "ko") {
+    return res.json({ translations: texts, provider: "source" });
+  }
+
+  // Check cache first
+  const results: string[] = new Array(texts.length);
+  const uncachedIndices: number[] = [];
+  const uncachedTexts: string[] = [];
+
+  texts.forEach((txt, i) => {
+    const key = `${targetLang}::${txt}`;
+    const cached = translationCache.get(key);
+    if (cached) {
+      results[i] = cached;
+    } else {
+      uncachedIndices.push(i);
+      uncachedTexts.push(txt);
+    }
+  });
+
+  if (uncachedTexts.length === 0) {
+    return res.json({ translations: results, provider: "cache" });
   }
 
   const ai = getGeminiClient();
+  if (!ai) {
+    return res.json({
+      translations: texts,
+      provider: "fallback",
+    });
+  }
+
+  try {
+    const prompt = `Translate each Korean B2B SaaS marketing/product string in the following JSON array into natural, professional ${languageName}.
+Preserve brand names ("MIRAGE AI", "Connect Smart Flyer AI"), numbers, currency figures, patent/copyright numbers (10-2026-0217244, C-2026-017543), phone numbers (010-2585-7349), and URLs exactly.
+Return a JSON array of translated strings in the exact same order and length.
+
+Input:
+${JSON.stringify(uncachedTexts)}`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-4-hydrogen",
+      contents: prompt,
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.ARRAY,
+          items: { type: Type.STRING },
+        },
+      },
+    });
+
+    const parsed = JSON.parse((response.text ?? "[]").trim());
+    if (Array.isArray(parsed) && parsed.length === uncachedTexts.length) {
+      uncachedIndices.forEach((origIdx, j) => {
+        const translated = String(parsed[j] ?? uncachedTexts[j]);
+        results[origIdx] = translated;
+        translationCache.set(`${targetLang}::${uncachedTexts[j]}`, translated);
+      });
+      return res.json({ translations: results, provider: "gemini" });
+    }
+
+    return res.json({
+      translations: texts,
+      provider: "fallback",
+    });
+  } catch (err: any) {
+    console.warn("AI translation unavailable, returning source fallback:", err?.message || err);
+    return res.json({
+      translations: texts,
+      provider: "fallback",
+    });
+  }
+});
+
+// Interactive AI Chat endpoint
+app.post("/api/chat", async (req, res) => {
+  const { message, history, lang = "ko" } = req.body;
+
+  if (!message || typeof message !== "string") {
+    return res.status(400).json({ error: "Message is required." });
+  }
+
+  const ai = getGeminiClient();
+  const targetLangName = LANG_NAMES[lang] || "Korean";
 
   if (ai) {
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
+        model: "gemini-4-hydrogen",
         contents: [
           ...(history || []).map((h: { sender: string; text: string }) => ({
             role: h.sender === "user" ? "user" : "model",
@@ -212,98 +344,121 @@ app.post("/api/chat", async (req, res) => {
           { role: "user", parts: [{ text: message }] },
         ],
         config: {
-          systemInstruction: MIRAGE_SYSTEM_INSTRUCTION,
-          temperature: 0.7,
+          systemInstruction: `${SMART_FLYER_SYSTEM_INSTRUCTION}\n\n[응답 언어]\n반드시 ${targetLangName} 언어로 답변하세요.`,
         },
       });
 
-      const replyText = response.text || "고객님의 비즈니스 특성에 맞춘 최적의 고객응대 솔루션을 제공해 드리겠습니다.";
-      return res.json({ reply: replyText });
+      const replyText = response.text;
+      if (replyText) {
+        return res.json({ reply: replyText });
+      }
     } catch (err: any) {
-      console.warn("Gemini API call failed, falling back to rule engine:", err.message);
+      console.warn("Gemini API call failed, falling back to structured FAQ engine:", err?.message);
     }
   }
 
-  // Fallback intelligent response engine strictly following mirage_ai_integrated_instructions.md
+  // Structured fallback FAQ engine (supports Korean & international fallback)
   const trimmed = message.trim().toLowerCase();
+  const isKo = lang === "ko";
 
-  // Pricing keywords
-  if (trimmed.includes("비용") || trimmed.includes("가격") || trimmed.includes("요금") || trimmed.includes("얼마") || trimmed.includes("도입 비용")) {
+  const isPriceQuery =
+    /비용|가격|요금|할인|price|plan|cost|discount|50%|tarif|precio|gia|harga|料金|费用|가격표|الباقات|خصم|үнэ/.test(trimmed);
+  const isPartnerQuery =
+    /파트너|제휴|협력|partner|design|партн|socio|partenaire|شريك|شراكة|パートナー|合作|đối tác|mitra|түнш|hamkor/.test(trimmed);
+  const isDemoQuery =
+    /체험|데모|관리자|무료|trial|demo|admin|free|10|тест|prueba|essai|تجربة|体験|试用|miễn phí|gratis|үнэгүй|sinov/.test(trimmed);
+  const isContactQuery =
+    /연락|전화|카톡|문의|contact|phone|call|email|телефон|teléfono|téléphone|هاتف|連絡|联系/.test(trimmed);
+
+  if (!isKo) {
+    if (isPriceQuery) {
+      return res.json({
+        reply: `Connect Smart Flyer AI offers 3 transparent plans (all prices excl. VAT, 1 shopCode = 1 flyer):
+• Basic: Setup ₩350,000 / ₩59,000 per month (2,000 AI replies/mo)
+• Pro (Recommended): Setup ₩650,000 / ₩99,000 per month (5,000 AI replies/mo + Live Google Calendar Booking)
+• Premium: Setup ₩1,000,000 / ₩190,000 per month (10,000+ AI replies/mo + Unlimited DB + 20 PDFs)
+
+Long-term contract discounts cut setup fees up to 50% (24-mo: ₩175k / ₩325k / ₩500k). Website/Blog AI chat widgets are +₩40,000/mo per channel. Start with up to 10 days free trial!`,
+      });
+    }
+    if (isPartnerQuery) {
+      return res.json({
+        reply: `MIRAGE AI partners with Sales Partners, Design Studios (9:16 flyers), and Business Associations.
+Access the read-only Partner Portal (https://mirage-ai-widget-bir.pages.dev/partner.html) for the payout simulator and instant merchant onboarding.
+Direct inquiry: 010-2585-7349 / mymirage100@gmail.com`,
+      });
+    }
+    if (isDemoQuery) {
+      return res.json({
+        reply: `You can try our live Connect Smart Flyer AI pages right now:
+• Customer Smart Flyer Demo: https://mirage-ai-widget-bir.pages.dev/flyer.html?shop=MIRAGE_HQ
+• Merchant Admin Preview (Read-Only): https://mirage-ai-widget-bir.pages.dev/admin.html?shop=MIRAGE_HQ&mode=readonly
+Request up to 10 days free trial with your own business info via the form on this page or call 010-2585-7349.`,
+      });
+    }
+    if (isContactQuery) {
+      return res.json({
+        reply: `MIRAGE AI Official Contact (Institute for Sustainable Management Research):
+• Product: Connect Smart Flyer AI
+• Direct Phone / KakaoTalk: 010-2585-7349
+• Official Email: mymirage100@gmail.com
+• Patent Pending 10-2026-0217244 · Copyright C-2026-017543`,
+      });
+    }
     return res.json({
-      reply: `[MIRAGE AI] 솔루션은 월 159,000원(보급형)부터 합리적인 도입이 가능합니다.
-사업장 규모와 상담 시나리오 복잡도에 따라 표준형(월 220,000원, 추천 상품) 및 고급형(월 295,000원) 중 최적 모델로 세팅됩니다.
-[MIRAGE AI] 공식 24시간 AI 상담 대화방(https://mirage-ai-widget.pages.dev/)에서 1:1 맞춤 견적 및 상세 진단을 바로 확인하실 수 있습니다.`,
+      reply: `Connect Smart Flyer AI unifies 24/7 multilingual AI consultation, real-time Google Calendar booking, 9 one-click channel buttons, and 1-minute self-editing in a single QR/link.
+Ask about our 3 plans, up to 50% setup discount, 10-day free trial, or partner program — or contact us directly at 010-2585-7349 / mymirage100@gmail.com.`,
     });
   }
 
-  // Medical scenario
-  if (trimmed.includes("병원") || trimmed.includes("치과") || trimmed.includes("진료") || trimmed.includes("문진")) {
+  if (isPriceQuery) {
     return res.json({
-      reply: `미라지 메디컬 스마트 문진 센터를 통해 진료 시간, 예약 안내, 시술 후 주의사항이 자동 응대됩니다.
-토요일·공휴일 진료 시간 안내부터 진료과목별 준비사항을 고객 이탈 없이 24시간 실시간 안내해 드립니다.
-직통 상담: 신기욱 대표(직통전화 · 카톡: 010-3856-9062) 또는 무료 맞춤 컨설팅 신청을 이용해 주시기 바랍니다.`,
+      reply: `커넥트 스마트 전단지 AI는 매장 규모에 맞춘 3단계 플랜(VAT 별도)으로 운영됩니다.
+• 기본형(소형·카페): 구축비 35만 원 / 월 59,000원 (월 2,000건)
+• 고급형(주력 추천): 구축비 65만 원 / 월 99,000원 (월 5,000건 · 실시간 예약·구글 캘린더 연동)
+• 프리미엄형(법인·수출): 구축비 100만 원 / 월 190,000원 (월 10,000건+ · DB 무제한)
+
+장기 약정 시 구축비 최대 50% 반값 할인(24개월 기준 기본 17.5만 / 고급 32.5만 / 프리미엄 50만 원)이 적용되며, 계약 전 최대 10일 무료체험이 가능합니다.`,
     });
   }
 
-  // Accommodation scenario
-  if (trimmed.includes("펜션") || trimmed.includes("숙박") || trimmed.includes("반려견") || trimmed.includes("입실")) {
+  if (isPartnerQuery) {
     return res.json({
-      reply: `숙박업 전용 AI 고객응대로 입퇴실 시간, 객실 시설, 반려견 동반 가능 여부 및 추가요금을 24시간 즉시 답변합니다.
-야간 늦은 시간 예약 문의도 놓치지 않고 예약 링크 또는 입금 안내로 직접 연계되어 매출 전환율이 대폭 상승합니다.`,
+      reply: `MIRAGE AI는 영업 파트너, 디자인 협력업체, 협회·상가 공동 협력을 운영하고 있습니다.
+파트너 전용 포털(https://mirage-ai-widget-bir.pages.dev/partner.html)에서 정산 시뮬레이터, 영업 준수 수칙, 현장 가맹 개설 요청을 원스톱으로 진행하실 수 있습니다.
+제휴 직통 문의: 010-2585-7349 (지속가능경영연구원)`,
     });
   }
 
-  // Restaurant / Cafe scenario
-  if (trimmed.includes("음식점") || trimmed.includes("카페") || trimmed.includes("예약") || trimmed.includes("단체")) {
+  if (isDemoQuery) {
     return res.json({
-      reply: `요식업 전용 AI 모듈은 단체 예약 가능 인원, 주차 공간, 대표 메뉴 및 브레이크 타임 문의를 실시간으로 해결합니다.
-피크 타임이나 브레이크 타임에도 전화 응대 부담 없이 신속한 테이블 회전과 고객 만족을 지원합니다.`,
+      reply: `실제 운영 중인 커넥트 스마트 전단지 AI 3대 페이지를 지금 바로 체험해 보실 수 있습니다.
+• 고객용 스마트 전단지 데모: https://mirage-ai-widget-bir.pages.dev/flyer.html?shop=MIRAGE_HQ
+• 가맹점 관리자 대시보드(조회전용): https://mirage-ai-widget-bir.pages.dev/admin.html?shop=MIRAGE_HQ&mode=readonly
+계약 전 최대 10일 무료체험을 통해 우리 매장 전용 전단지를 먼저 확인해 보세요.`,
     });
   }
 
-  // Academy / Education scenario
-  if (trimmed.includes("학원") || trimmed.includes("교육") || trimmed.includes("수강료") || trimmed.includes("레벨")) {
+  if (isContactQuery) {
     return res.json({
-      reply: `미라지 에듀 1:1 성적 케어 및 진로 안내 솔루션은 학년별 강좌, 커리큘럼, 수강료 및 레벨 테스트 일정을 자동 안내합니다.
-학부모님의 야간 문의 시 스타 강사 강의 시연 영상 및 방문 테스트 예약으로 신속하게 연결해 드립니다.`,
-    });
-  }
-
-  // Contact / Apply
-  if (trimmed.includes("연락") || trimmed.includes("상담") || trimmed.includes("전화") || trimmed.includes("신청") || trimmed.includes("대표")) {
-    return res.json({
-      reply: `[MIRAGE AI] 공식 도입 문의 및 상담 안내입니다.
-- 개발 및 운영: 지속가능경영연구원
-- 대표자: 신기욱 대표
-- 직통전화 · 카톡연락: 010-3856-9062
-- 공식 이메일: mymirage@naver.com
-- 24시간 AI 상담 실시간 대화: https://mirage-ai-widget.pages.dev/
-홈페이지 하단의 [무료 상담 신청] 폼을 작성해 주시면 업종별 맞춤 시연 데모를 무료로 제공해 드립니다.`,
-    });
-  }
-
-  // Initial / Default Turn 1 response following PDF State A:
-  if (turnCount <= 1) {
-    return res.json({
-      reply: `[MIRAGE AI]는 귀사의 24시간 고객 응대 자동화와 상담 효율 극대화를 위한 전담 비즈니스 솔루션입니다.
-영업시간 외 야간 및 주말에도 반복 문의를 즉시 해결하여 고객 만족도와 상담 전환율을 극대화합니다.
-"[MIRAGE AI]는 귀사의 사내 문서와 FAQ를 실시간 연동하는 비즈니스 특화 AI 상담원입니다. 화면 하단에 '도입 비용', '병원 데모', '학원 데모' 등 궁금하신 주제를 입력해 주시면 즉시 상세 안내를 도와드리겠습니다."`,
+      reply: `지속가능경영연구원 MIRAGE AI 공식 상담 창구입니다.
+• 제품명: 커넥트 스마트 전단지 AI
+• 직통전화 및 카톡: 010-2585-7349
+• 공식 이메일: mymirage100@gmail.com
+• 특허출원 제10-2026-0217244호 · 저작권 등록 제C-2026-017543호`,
     });
   }
 
   return res.json({
-    reply: `문의해 주신 비즈니스 요건에 대해 [MIRAGE AI] 맞춤형 엔진으로 최적의 설계를 지원합니다.
-자주 묻는 질문(FAQ) 등록, 상품 안내, 실시간 문의 접수까지 원스톱으로 세팅해 드립니다.
-구체적인 기업별 도입 레퍼런스나 맞춤형 기술 제안서가 필요하시면 010-3856-9062(신기욱 대표)으로 언제든 연락 주시기 바랍니다.`,
+    reply: `커넥트 스마트 전단지 AI는 QR·단일 링크 하나로 24시간 AI 자동 상담, 실시간 구글 캘린더 예약, 원클릭 채널 연결, 사장님 직접 실시간 수정을 제공하는 솔루션입니다.
+요금제·장기 약정 최대 50% 할인·무료체험(최대 10일)·파트너 제휴 등 궁금하신 항목을 말씀해 주시거나 010-2585-7349로 직통 문의해 주세요.`,
   });
 });
 
 async function startServer() {
-  // Serve public assets directly
   const publicPath = path.join(process.cwd(), "public");
   app.use(express.static(publicPath));
 
-  // Vite middleware in dev
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -319,7 +474,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`MIRAGE AI server running on http://localhost:${PORT}`);
+    console.log(`Connect Smart Flyer AI server running on http://localhost:${PORT}`);
   });
 }
 

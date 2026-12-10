@@ -1,43 +1,62 @@
-export interface PricingPlan {
-  id: "entry" | "standard" | "deluxe" | "premium" | string;
+export type SupportedLang =
+  | "ko"
+  | "en"
+  | "vi"
+  | "id"
+  | "mn"
+  | "uz"
+  | "ru"
+  | "ar"
+  | "zh"
+  | "ja"
+  | "es"
+  | "fr";
+
+export interface LanguageOption {
+  code: SupportedLang;
+  nativeName: string;
+  koreanName: string;
+  shortCode: string;
+  dir: "ltr" | "rtl";
+}
+
+export interface SmartFlyerPlan {
+  id: "basic" | "pro" | "premium";
   name: string;
-  price: string; // 월 이용료 (예: "월 69,000원")
-  monthlyPrice: number;
-  setupFee?: string; // 초기 세팅비 (예: "220,000원")
-  contractPeriod?: string; // 의무계약기간
+  target: string;
+  setupFee: number;
+  setupFeeNote?: string;
+  monthlyFee: number;
+  monthlyAiQuota: string;
+  reservationSync: boolean;
+  reservationText: string;
+  qaLimit: string;
+  productLimit: string;
+  photoLimit: string;
+  docLimit: string;
+  pages: string;
+  externalWidget: string;
+  isRecommended?: boolean;
+  highlights: string[];
+}
+
+export interface DiscountTier {
+  months: number;
+  label: string;
+  discountRate: number;
   badge?: string;
-  isPopular?: boolean;
-  description: string;
-  features: string[];
-  buttonText: string;
+  basicSetup: number;
+  proSetup: number;
+  premiumSetup: number;
 }
 
-export interface AdoptionChecklistItem {
-  category: string; // 분류 (계정, 지식 베이스, 상담 로직, 정책/인증, 운영 설정, 홍보 자료)
-  requiredItem: string; // 필수 준비 항목
-  description: string; // 상세 내용
-  iconName?: string;
-}
-
-export interface CaseStudy {
+export interface VisualAssetItem {
   id: string;
-  category: string;
+  src: string;
   title: string;
-  userQuestion: string;
-  aiAnswer: string;
-  tag: string;
-  iconName: string;
-  imageBg: string;
-}
-
-export interface IndustryScenario {
-  id: string;
-  title: string;
-  persona: string;
-  keywords: string[];
-  sampleQ: string;
-  sampleA: string;
-  ruleSummary: string;
+  caption: string;
+  category: "flyer" | "proposal" | "guide-flyer" | "guide-admin" | "guide-partner";
+  stepLabel?: string;
 }
 
 export interface ConsultationFormData {
@@ -46,6 +65,8 @@ export interface ConsultationFormData {
   phone: string;
   industry: string;
   plan: string;
+  contractTerm?: string;
+  inquiryType?: "adoption" | "trial" | "partner" | "design";
   message: string;
 }
 
@@ -58,6 +79,8 @@ export interface ConsultationLead {
   phone: string;
   industry: string;
   plan: string;
+  contractTerm?: string;
+  inquiryType?: string;
   message?: string;
   createdAt: string;
   status: LeadStatus;

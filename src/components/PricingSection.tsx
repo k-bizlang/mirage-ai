@@ -1,212 +1,399 @@
-import React from "react";
-import { 
-  Check, 
-  Sparkles, 
-  Phone, 
-  ArrowRight, 
-  ShieldCheck, 
-  MessageCircle, 
-  CheckCircle2, 
-  HelpCircle,
-  Clock,
-  Layers,
-  Wrench
-} from "lucide-react";
-import { 
-  COMPANY_INFO, 
-  COPYRIGHT_DETAILS 
-} from "../data/content";
+import React, { useState } from "react";
+import { Check, Maximize2, ArrowRight } from "lucide-react";
+import { PROPOSAL_GALLERY } from "../data/content";
+import { VisualAssetItem } from "../types";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface PricingSectionProps {
-  onSelectPlan: (planName: string) => void;
+  onSelectPlan: (planId: "basic" | "pro" | "premium", contractMonths: number) => void;
+  onOpenLightbox: (items: VisualAssetItem[], startIndex: number) => void;
 }
 
-export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectPlan }) => {
+export const PricingSection: React.FC<PricingSectionProps> = ({
+  onSelectPlan,
+  onOpenLightbox,
+}) => {
+  const { t, formatKRW } = useLanguage();
+  const [selectedMonths, setSelectedMonths] = useState<number>(12);
+
+  const activeDiscount =
+    t.discountTiers.find((d) => d.months === selectedMonths) || t.discountTiers[0];
+
+  const getDiscountedSetup = (planId: "basic" | "pro" | "premium"): number => {
+    if (planId === "basic") return activeDiscount.basicSetup;
+    if (planId === "pro") return activeDiscount.proSetup;
+    return activeDiscount.premiumSetup;
+  };
+
+  // Combine static local proposal image paths with localized titles/captions
+  const localizedProposals: VisualAssetItem[] = PROPOSAL_GALLERY.map((asset, idx) => ({
+    ...asset,
+    stepLabel: t.proposalSheets[idx]?.stepLabel || asset.stepLabel,
+    title: t.proposalSheets[idx]?.title || asset.title,
+    caption: t.proposalSheets[idx]?.caption || asset.caption,
+  }));
+
   return (
-    <section id="pricing" className="py-16 sm:py-24 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 text-white border-b border-slate-800 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/15 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/30 text-sky-400 text-xs sm:text-sm font-black shadow-inner">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>투명하고 합리적인 공식 이용 요금</span>
+    <section id="pricing" className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-sm font-bold text-blue-700">{t.pricingEyebrow}</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight leading-snug">
+              {t.pricingTitle}
+            </h2>
+            <p className="text-base text-slate-600 leading-relaxed">{t.pricingDesc}</p>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
-            서비스 이용 요금 안내
-          </h2>
-
-          <p className="text-sm sm:text-base text-slate-300">
-            복잡한 플랜 구분 없이, 모든 사업장에 꼭 필요한 맞춤형 AI 자동 응대를 가장 합리적인 단일 비용으로 제공합니다.
-          </p>
-        </div>
-
-        {/* Main Simple Pricing Card */}
-        <div className="rounded-3xl bg-slate-900/90 border-2 border-blue-500/40 p-6 sm:p-10 lg:p-12 shadow-2xl shadow-blue-950/60 backdrop-blur-xl mb-10">
-          
-          {/* Top Banner Tag */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-6 mb-8">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-sky-400 font-bold">
-                AI
-              </div>
-              <div>
-                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  MIRAGE AI 비즈니스 통합 솔루션
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-400">
-                  기업 전용 RAG 엔진 · 24시간 실시간 고객 문의 응대
-                </p>
-              </div>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-black">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>약정기간 없음</span>
-            </div>
-          </div>
-
-          {/* 3 Core Pricing Pillars: 설치비 100만 원 / 월 12만 원 / 약정 기간 없음 */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-            
-            {/* 1. 설치비 100만원 */}
-            <div className="rounded-2xl bg-slate-950/80 border border-slate-800 p-6 text-center space-y-3 relative hover:border-blue-500/50 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-sky-400 flex items-center justify-center mx-auto">
-                <Wrench className="w-6 h-6" />
-              </div>
-              <span className="text-xs font-bold text-slate-400 block">초기 구축비 (최초 1회)</span>
-              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                설치비 <span className="text-sky-400">100만 원</span>
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed pt-1">
-                사업장 맞춤형 FAQ &amp; 매뉴얼 데이터 RAG 연동, 채널 최적화
-              </p>
-            </div>
-
-            {/* 2. 월 정기 관리 12만원 */}
-            <div className="rounded-2xl bg-gradient-to-b from-blue-950/40 to-slate-950/80 border-2 border-blue-500/60 p-6 text-center space-y-3 relative shadow-lg shadow-blue-500/10">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[11px] font-black px-3 py-0.5 rounded-full shadow">
-                월 정기 관리
-              </div>
-              <div className="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mx-auto">
-                <Clock className="w-6 h-6" />
-              </div>
-              <span className="text-xs font-bold text-blue-200 block">월간 클라우드 운영</span>
-              <div className="text-3xl sm:text-4xl font-black text-amber-300 tracking-tight">
-                월 <span className="text-white">12만 원</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed pt-1">
-                24시간 무중단 클라우드 호스팅, 모니터링 및 시나리오 지속 업데이트
-              </p>
-            </div>
-
-            {/* 3. 약정기간 없음 */}
-            <div className="rounded-2xl bg-slate-950/80 border border-slate-800 p-6 text-center space-y-3 relative hover:border-emerald-500/50 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <span className="text-xs font-bold text-slate-400 block">약정 조건</span>
-              <div className="text-3xl sm:text-4xl font-black text-emerald-300 tracking-tight">
-                약정 기간 없음
-              </div>
-              <p className="text-xs text-slate-400 leading-relaxed pt-1">
-                자유로운 이용 (위약금 및 의무 사용 기간 일체 없음)
-              </p>
-            </div>
-
-          </div>
-
-          {/* 상세 및 추가 옵션 안내 박스 */}
-          <div className="p-6 sm:p-7 rounded-2xl bg-slate-950/80 border-2 border-amber-400/40 text-amber-100 space-y-3 mb-8 shadow-inner">
-            <div className="flex items-center gap-2 text-sm sm:text-base font-black text-amber-300">
-              <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
-              <span>상세 및 추가 옵션 안내</span>
-            </div>
-            <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-medium">
-              기본형(홈페이지 위젯) 외 대화형 디지털 전단지 신규 디자인 제작, 다채널 CRM 연동 등 상세 맞춤 구성은 사업장 요건에 따라 <strong className="text-amber-300 font-extrabold">[최종 견적 문의]</strong>를 통해 산출됩니다.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm font-semibold text-slate-300">
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>구체적인 사항은 최종 견적을 요청해 주세요.</span>
-              </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-800">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>자세한 사항은 전화 상담으로 신속히 안내해 드립니다.</span>
-              </div>
-            </div>
-
-            {/* 모바일 대화형 전단지 열람 및 다운로드 버튼 */}
-            <div className="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-sky-200">
-                ⚡ 9:16 모바일 풀스크린 대화형 디지털 전단지 샘플을 직접 체험해 보세요.
+          {/* Interactive Contract Term Selector */}
+          <div className="space-y-2">
+            <div className="text-xs font-bold text-slate-600">
+              {t.discountSimLabel} ·{" "}
+              <span className="text-blue-700">
+                {t.discountRateLabel} {activeDiscount.discountRate}%
               </span>
-              <a href="https://mirage-ai-widget.pages.dev/flyer_9.html" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 style={{
-                   display: "inline-flex",
-                   alignItems: "center",
-                   gap: "8px",
-                   background: "#0284C7",
-                   color: "#FFFFFF",
-                   fontWeight: 700,
-                   fontSize: "14px",
-                   padding: "12px 20px",
-                   borderRadius: "10px",
-                   textDecoration: "none",
-                   boxShadow: "0 4px 12px rgba(2, 132, 199, 0.3)"
-                 }}
-                 className="shrink-0 hover:brightness-110 transition-all active:scale-95 text-center"
-                 title="모바일 대화형 전단지 열람 및 다운로드"
-              >
-                 📱 모바일 대화형 전단지 체험 및 다운로드
-              </a>
+            </div>
+            <div className="inline-flex flex-wrap gap-1 p-1 rounded-xl bg-white border border-slate-200">
+              {t.discountTiers.map((tier) => {
+                const isSelected = tier.months === selectedMonths;
+                return (
+                  <button
+                    key={tier.months}
+                    type="button"
+                    onClick={() => setSelectedMonths(tier.months)}
+                    className={`px-3 py-2 rounded-lg text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                      isSelected
+                        ? "bg-slate-900 text-white"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                    }`}
+                  >
+                    {tier.months} {t.monthsUnit}
+                    {tier.discountRate > 0 ? ` (-${tier.discountRate}%)` : ""}
+                  </button>
+                );
+              })}
             </div>
           </div>
-
-          {/* Action Call-to-Actions */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            {/* Primary Action Button */}
-            <button
-              id="pricing-quote-request-btn"
-              onClick={() => onSelectPlan("MIRAGE AI 기본형 (설치비 100만원 / 월 12만원)")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-sm sm:text-base font-black text-white bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-xl shadow-blue-600/30 hover:shadow-blue-500/50 transition-all active:scale-95 cursor-pointer"
-            >
-              <span>최종 견적 요청 및 무료 상담 신청</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            {/* Direct Phone / Kakao Consultation Button */}
-            <a
-              id="pricing-call-consult-btn"
-              href={COMPANY_INFO.telLink}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-sm sm:text-base font-bold text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 border-2 border-slate-700 hover:border-slate-500 rounded-xl transition-all active:scale-95 group"
-              title="전화 상담 및 카톡 연결"
-            >
-              <Phone className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
-              <span>직통전화 · 카톡연락: <strong className="text-white font-mono">{COMPANY_INFO.phone}</strong></span>
-            </a>
-          </div>
-
         </div>
 
-        {/* Copyright Footer Ribbon */}
-        <div className="py-3 px-6 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-400 font-medium">
-          <div className="flex items-center gap-2">
-            <span className="text-white font-bold">{COMPANY_INFO.name}</span>
-            <span>|</span>
-            <span>{COMPANY_INFO.copyrightHolder}</span>
+        {/* 3-Tier Plan Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          {t.plans.map((plan) => {
+            const discountedSetup = getDiscountedSetup(plan.id);
+            const saved = plan.setupFee - discountedSetup;
+            const isRec = Boolean(plan.isRecommended);
+
+            return (
+              <div
+                key={plan.id}
+                className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all ${
+                  isRec
+                    ? "bg-[#0B1221] text-white border-2 border-blue-500 shadow-lg"
+                    : "bg-white text-slate-900 border border-slate-200"
+                }`}
+              >
+                <div className="space-y-6">
+                  {/* Top metadata line */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                      <span className={isRec ? "text-sky-300" : "text-slate-500"}>
+                        {plan.target}
+                      </span>
+                      {isRec && (
+                        <span className="text-amber-300">{t.recommendedBadge}</span>
+                      )}
+                    </div>
+                    <h3 className="text-2xl font-extrabold tracking-tight">
+                      {plan.name}
+                    </h3>
+                  </div>
+
+                  {/* Pricing figures */}
+                  <div
+                    className={`py-5 border-y space-y-3 ${
+                      isRec ? "border-slate-800" : "border-slate-200"
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span
+                        className={`text-xs font-semibold ${
+                          isRec ? "text-slate-400" : "text-slate-500"
+                        }`}
+                      >
+                        {t.monthlyFeeLabel} ({t.vatExcludedShort})
+                      </span>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono-num">
+                        {formatKRW(plan.monthlyFee)}
+                        <span className="text-xs font-normal opacity-75">
+                          {" "}
+                          {t.perMonthUnit}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span
+                        className={`text-xs font-semibold ${
+                          isRec ? "text-slate-400" : "text-slate-500"
+                        }`}
+                      >
+                        {activeDiscount.discountRate > 0
+                          ? `${t.discountedSetupPrefix} (${selectedMonths} ${t.monthsUnit} -${activeDiscount.discountRate}%)`
+                          : t.setupFeeLabel}
+                      </span>
+                      <div className="text-end">
+                        {saved > 0 && (
+                          <span className="text-xs font-mono-num line-through opacity-55 me-2">
+                            {formatKRW(plan.setupFee)}
+                          </span>
+                        )}
+                        <span
+                          className={`text-lg font-extrabold font-mono-num ${
+                            saved > 0
+                              ? isRec
+                                ? "text-amber-300"
+                                : "text-blue-700"
+                              : ""
+                          }`}
+                        >
+                          {formatKRW(discountedSetup)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {plan.setupFeeNote && (
+                      <div
+                        className={`text-xs ${
+                          isRec ? "text-sky-300" : "text-blue-700"
+                        } font-medium`}
+                      >
+                        ※ {plan.setupFeeNote}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Core Specs */}
+                  <dl className="space-y-2.5 text-sm">
+                    <div className="flex justify-between gap-4">
+                      <dt className={isRec ? "text-slate-400" : "text-slate-500"}>
+                        {t.specAiQuota}
+                      </dt>
+                      <dd className="font-bold font-mono-num text-end">
+                        {plan.monthlyAiQuota}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className={isRec ? "text-slate-400" : "text-slate-500"}>
+                        {t.specReservation}
+                      </dt>
+                      <dd className="font-semibold text-end">
+                        {plan.reservationText}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className={isRec ? "text-slate-400" : "text-slate-500"}>
+                        {t.specCapacity}
+                      </dt>
+                      <dd className="font-semibold text-end">
+                        {plan.capacityText}
+                      </dd>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <dt className={isRec ? "text-slate-400" : "text-slate-500"}>
+                        {t.specExternal}
+                      </dt>
+                      <dd className="font-semibold text-end">
+                        {plan.externalWidget}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  {/* Highlights */}
+                  <ul
+                    className={`pt-4 border-t space-y-2 text-sm ${
+                      isRec ? "border-slate-800 text-slate-200" : "border-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {plan.highlights.map((h, i) => (
+                      <li key={i} className="flex items-start gap-2.5 leading-relaxed">
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-1 ${
+                            isRec ? "text-sky-400" : "text-blue-700"
+                          }`}
+                        />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-8">
+                  <button
+                    type="button"
+                    onClick={() => onSelectPlan(plan.id, selectedMonths)}
+                    className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                      isRec
+                        ? "bg-blue-600 hover:bg-blue-500 text-white"
+                        : "bg-slate-900 hover:bg-slate-800 text-white"
+                    }`}
+                  >
+                    <span>{t.selectPlanBtn}</span>
+                    <ArrowRight className="w-4 h-4 rtl-flip" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Long-Term Contract Discount Full Table (VAT Excluded) */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950">
+                {t.discountTitle}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{t.discountDesc}</p>
+            </div>
+            <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">
+              {t.vatNotice}
+            </span>
           </div>
-          <div className="font-mono text-sky-400 font-bold">
-            {COPYRIGHT_DETAILS.registrationNumber} (한국저작권위원회 정식 등록)
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-start border-collapse min-w-[600px]">
+              <thead>
+                <tr className="border-b-2 border-slate-900 text-xs sm:text-sm text-slate-600">
+                  <th className="py-3.5 px-4 font-bold text-start">{t.discountColTerm}</th>
+                  <th className="py-3.5 px-4 font-bold text-start">{t.discountColRate}</th>
+                  <th className="py-3.5 px-4 font-bold text-end">{t.discountColBasic}</th>
+                  <th className="py-3.5 px-4 font-bold text-end text-blue-700">
+                    {t.discountColPro}
+                  </th>
+                  <th className="py-3.5 px-4 font-bold text-end">{t.discountColPremium}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-sm">
+                {t.discountTiers.map((row) => {
+                  const isHighlighted = row.months === selectedMonths;
+                  return (
+                    <tr
+                      key={row.months}
+                      onClick={() => setSelectedMonths(row.months)}
+                      className={`cursor-pointer transition-colors ${
+                        isHighlighted ? "bg-blue-50/70 font-bold" : "hover:bg-slate-50"
+                      }`}
+                    >
+                      <td className="py-4 px-4 text-slate-950 font-semibold">
+                        {row.label}
+                        {row.badge && (
+                          <span className="ms-2 text-xs font-bold text-blue-700">
+                            · {row.badge}
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-4 px-4 font-mono-num font-bold text-blue-700">
+                        {row.discountRate === 0
+                          ? t.discountStandardText
+                          : `${row.discountRate}${t.discountOffSuffix}`}
+                      </td>
+                      <td className="py-4 px-4 font-mono-num text-end text-slate-800">
+                        {formatKRW(row.basicSetup)}
+                      </td>
+                      <td className="py-4 px-4 font-mono-num text-end text-blue-800 font-bold">
+                        {formatKRW(row.proSetup)}
+                      </td>
+                      <td className="py-4 px-4 font-mono-num text-end text-slate-800">
+                        {formatKRW(row.premiumSetup)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
 
+        {/* External Channel Widgets & Optional Support */}
+        <div className="space-y-5">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950">
+            {t.addonsTitle}
+          </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {t.externalAddons.map((group, gIdx) => (
+              <div
+                key={gIdx}
+                className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4"
+              >
+                <h4 className="text-base font-bold text-slate-950 pb-3 border-b border-slate-100">
+                  {group.category}
+                </h4>
+                <div className="divide-y divide-slate-100">
+                  {group.items.map((item, iIdx) => (
+                    <div
+                      key={iIdx}
+                      className="py-3.5 first:pt-0 last:pb-0 flex items-start justify-between gap-4"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="text-sm font-bold text-slate-900">
+                          {item.name}
+                        </div>
+                        <div className="text-xs text-slate-500 leading-relaxed">
+                          {item.note}
+                        </div>
+                      </div>
+                      <div className="text-sm font-extrabold font-mono-num text-blue-700 whitespace-nowrap shrink-0">
+                        {item.price}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Official Proposal & Pricing 5-Image Visual Deck */}
+        <div className="space-y-6 pt-4">
+          <div className="space-y-2">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950">
+              {t.proposalGalleryTitle}
+            </h3>
+            <p className="text-sm text-slate-600">{t.proposalGalleryDesc}</p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {localizedProposals.map((sheet, idx) => (
+              <button
+                key={sheet.id}
+                type="button"
+                onClick={() => onOpenLightbox(localizedProposals, idx)}
+                className="group rounded-2xl overflow-hidden bg-white border border-slate-200 hover:border-blue-600 transition-all text-start flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                <div className="relative aspect-[9/16] w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={sheet.src}
+                    alt={sheet.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent p-3 flex items-center justify-between text-white">
+                    <span className="text-[11px] font-bold text-sky-300">
+                      {sheet.stepLabel}
+                    </span>
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </div>
+                </div>
+                <div className="p-3.5 space-y-1 flex-1">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                    {sheet.title}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

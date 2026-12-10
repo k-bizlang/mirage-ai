@@ -1,6 +1,36 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Pretendard", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* RTL safe adjustments for Arabic */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

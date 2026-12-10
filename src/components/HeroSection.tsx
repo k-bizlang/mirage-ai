@@ -1,154 +1,152 @@
 import React from "react";
-import { 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Clock, 
-  Building,
-  Phone,
-  Check
-} from "lucide-react";
-import { COMPANY_INFO, COPYRIGHT_DETAILS } from "../data/content";
+import { ArrowRight, ExternalLink, Maximize2, ShieldCheck } from "lucide-react";
+import { ASSET_PATHS, COMPANY_INFO } from "../data/content";
+import { VisualAssetItem } from "../types";
+import { useLanguage } from "../i18n/LanguageContext";
 import { MirageLogo } from "./MirageLogo";
-import { NativeSimulator } from "./NativeSimulator";
 
 interface HeroSectionProps {
   onScrollToContact: () => void;
+  onOpenLightbox: (items: VisualAssetItem[], startIndex: number) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onScrollToContact }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onScrollToContact,
+  onOpenLightbox,
+}) => {
+  const { t } = useLanguage();
+
+  const heroMedia: VisualAssetItem[] = [
+    {
+      id: "hero-flyer-1",
+      src: ASSET_PATHS.flyer1,
+      title: `${t.productName} — ${t.heroCard1Label}`,
+      caption: t.heroSubtitle,
+      category: "flyer",
+      stepLabel: `01 · ${t.heroCard1Label}`,
+    },
+    {
+      id: "hero-flyer-2",
+      src: ASSET_PATHS.flyer2,
+      title: `MIRAGE AI — ${t.heroCard2Label}`,
+      caption: t.indTitle,
+      category: "flyer",
+      stepLabel: `02 · ${t.heroCard2Label}`,
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-slate-900 text-white pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-slate-800">
-      {/* Dynamic Background Glow & Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[300px] bg-blue-600/15 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[300px] bg-indigo-600/15 blur-[120px] pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          
-          {/* Left Column: Headlines & Call-to-Actions */}
-          <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
-            
-            {/* Top Badge Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold tracking-wide shadow-sm backdrop-blur-md">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>⚡ 코드 한 줄 위젯 장착 · 모바일 대화형 전단지 동시 지원</span>
+    <section className="bg-[#0B1221] text-white border-b border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-16 lg:pb-20">
+        {/* Main 2-column split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left column: Value proposition & CTAs */}
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+            {/* Unboxed kicker + brand credibility line */}
+            <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-sky-300 font-semibold">
+              <MirageLogo size="xs" className="border-slate-700" />
+              <span>{t.heroKicker}</span>
             </div>
 
-            {/* Main Headline */}
-            <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.15rem] font-black tracking-tight leading-[1.25] text-white">
-                홈페이지엔 24시간 AI 상담 위젯, <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-indigo-300">
-                  손안엔 살아서 대화하는 디지털 전단지.
-                </span>
-              </h1>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 pt-2 font-normal">
-                수백만 원 들여 홈페이지를 새로 만들 필요가 없습니다. 기존 웹사이트나 블로그에는 코드 한 줄로 상담 AI 위젯을 즉시 장착하고, 카카오톡·SNS 배포용으로는 보는 즉시 말풍선 대화와 예약이 연결되는 대화형 디지털 전단지를 구축해 드립니다.
-              </p>
-            </div>
+            <h1 className="text-[clamp(2.15rem,4.1vw,3.6rem)] font-extrabold tracking-tight leading-[1.18] text-white">
+              <span className="block text-slate-200 font-bold text-[clamp(1.35rem,2.4vw,2rem)] mb-2">
+                {t.heroTitleLine1}
+              </span>
+              <span className="text-white">{t.heroTitleLine2}</span>
+            </h1>
 
-            {/* Core Value Checklist Pill Badges */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold">
-              <div className="flex items-center gap-2 bg-emerald-950/60 px-3.5 py-2 rounded-xl border border-emerald-500/40 text-emerald-300 shadow-sm">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>기존 홈페이지 1줄 즉시 장착</span>
-              </div>
-              <div className="flex items-center gap-2 bg-indigo-950/60 px-3.5 py-2 rounded-xl border border-indigo-500/40 text-indigo-300 shadow-sm">
-                <Check className="w-4 h-4 text-indigo-400 shrink-0" />
-                <span>9:16 모바일 풀스크린 전단지</span>
-              </div>
-              <div className="flex items-center gap-2 bg-blue-950/60 px-3.5 py-2 rounded-xl border border-blue-500/40 text-sky-300 shadow-sm">
-                <Check className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>365일 24시간 무중단 고객 응대</span>
-              </div>
-              <div className="flex items-center gap-2 bg-amber-950/60 px-3.5 py-2 rounded-xl border border-amber-500/40 text-amber-300 shadow-sm">
-                <Check className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>실시간 구글 시트·캘린더 자동 예약</span>
-              </div>
-            </div>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              {t.heroSubtitle}
+            </p>
 
-            {/* Primary Action Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-3.5">
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
-                id="hero-free-consult-btn"
+                type="button"
                 onClick={onScrollToContact}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 hover:from-blue-500 hover:to-indigo-400 rounded-xl shadow-lg shadow-blue-600/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all active:scale-95 group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm sm:text-base font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
-                <span>최종 견적 요청 및 무료 상담 신청</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span>{t.heroCtaTrial}</span>
+                <ArrowRight className="w-4 h-4 rtl-flip" />
               </button>
 
-              {/* 모바일 대화형 전단지 열람 및 다운로드 버튼 */}
-              <a 
-                href="https://mirage-ai-widget.pages.dev/flyer_9.html" 
-                target="_blank" 
+              <a
+                href={COMPANY_INFO.flyerDemoUrl}
+                target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  background: "#0284C7",
-                  color: "#FFFFFF",
-                  fontWeight: 700,
-                  fontSize: "14px",
-                  padding: "12px 20px",
-                  borderRadius: "10px",
-                  textDecoration: "none",
-                  boxShadow: "0 4px 12px rgba(2, 132, 199, 0.3)"
-                }}
-                className="w-full sm:w-auto hover:brightness-110 transition-all active:scale-95 justify-center text-center"
-                title="모바일 대화형 전단지 열람 및 다운로드"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
-                📱 모바일 대화형 전단지 체험 및 다운로드
+                <span>{t.heroCtaFlyerDemo}</span>
+                <ExternalLink className="w-4 h-4 text-sky-400" />
               </a>
 
               <a
-                href="#cases"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm sm:text-base font-semibold text-slate-200 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-xl transition-all active:scale-95 hover:border-slate-600"
+                href={COMPANY_INFO.adminDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-transparent hover:bg-slate-800/70 text-slate-200 text-sm font-semibold border border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
-                <span>6대 업종 체험 데모 보기</span>
+                <span>{t.heroCtaAdminDemo}</span>
+                <ExternalLink className="w-4 h-4 text-slate-400" />
               </a>
             </div>
 
-            {/* Conversion trust subtext */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs text-slate-400">
-              <span className="flex items-center gap-1 text-emerald-400 font-medium">
-                ✓ 3분 간편 접수
-              </span>
-              <span>•</span>
-              <span>우리 사업장 맞춤 무료 시연 제공</span>
-              <span>•</span>
-              <span>설치비 100만원 · 월 12만원 · 약정 없음</span>
+            {/* Official Patent & Copyright trust bar (clean unboxed metadata) */}
+            <div className="pt-5 border-t border-slate-800/90 space-y-1.5 text-xs sm:text-sm text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>{t.heroTrustPatent}</span>
+                </span>
+                <span className="text-slate-600" aria-hidden="true">·</span>
+                <span className="text-sky-300 font-semibold">{t.heroTrustCopyright}</span>
+              </div>
+              <div className="text-xs text-slate-400">
+                {t.heroTrustPrinciple} · {t.phoneLabel} {COMPANY_INFO.phone}
+              </div>
             </div>
-
-            {/* Representative & Direct Tel Info */}
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 border-t border-slate-800/80">
-              <span className="flex items-center gap-1.5">
-                <Building className="w-3.5 h-3.5 text-blue-400" />
-                <span>지속가능경영연구원 (대표자: <strong className="text-white">{COMPANY_INFO.representative} 대표</strong>)</span>
-              </span>
-              <span className="text-slate-600">|</span>
-              <a href={COMPANY_INFO.telLink} className="hover:text-blue-400 transition-colors flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="font-semibold text-slate-200">직통전화 · 카톡연락: <strong className="text-white font-mono">{COMPANY_INFO.phone}</strong></span>
-              </a>
-              <span className="text-slate-600">|</span>
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-                <span>저작권 등록: <strong className="text-slate-200 font-mono">{COPYRIGHT_DETAILS.registrationNumber}</strong></span>
-              </span>
-            </div>
-
           </div>
 
-          {/* Right Column: Native Interactive Smartphone Simulator (Zero Iframe, Instant Load) */}
-          <div className="lg:col-span-5 relative w-full flex justify-center items-center">
-            <NativeSimulator />
+          {/* Right column: Dual Flyer Showcase Visuals */}
+          <div className="lg:col-span-5 flex items-center">
+            <div className="w-full grid grid-cols-2 gap-4 items-stretch">
+              {heroMedia.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenLightbox(heroMedia, idx)}
+                  className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/80 hover:border-blue-500 transition-all text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <div className="aspect-[9/16] w-full overflow-hidden bg-slate-950">
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-3.5 pt-10 flex items-end justify-between gap-2">
+                    <span className="text-xs font-semibold text-white leading-snug">
+                      {idx === 0 ? t.heroCard1Label : t.heroCard2Label}
+                    </span>
+                    <Maximize2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
+        </div>
 
+        {/* Full-width 4-column KPI strip below hero split */}
+        <div className="mt-12 pt-8 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {t.heroStats.map((kpi, idx) => (
+            <div key={idx} className="space-y-1">
+              <div className="text-xs text-slate-400 font-medium">{kpi.label}</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-white font-mono-num tracking-tight">
+                {kpi.value}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
